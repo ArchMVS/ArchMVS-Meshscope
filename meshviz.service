@@ -1,0 +1,16 @@
+[Unit]
+Description=MeshScope reconstruction visualization platform
+After=network.target local-fs.target
+
+[Service]
+Type=simple
+User=dell
+Group=dell
+WorkingDirectory=/data2/cuihz/meshviz
+ExecStart=/home/dell/.local/bin/gunicorn --bind 0.0.0.0:8765 --workers 1 --threads 8 --timeout 0 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

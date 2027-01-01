@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign In · MeshScope</title><link rel="stylesheet" href="/static/accounts.css?v=users-v1"></head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-intro"><div class="login-logo">M</div><span class="login-eyebrow">MESH RECONSTRUCTION OBSERVATORY</span><h1>MeshScope</h1><p>Inspect reconstructions, verify alignment,<br>and keep every annotation traceable.</p><div class="login-orbits" aria-hidden="true"><i></i><i></i><i></i></div></section>
+    <section class="login-card">
+      <div id="login-view"><span class="login-eyebrow">WELCOME BACK</span><h2>Sign in to your workspace</h2><p class="login-muted">Continue with the account created by your administrator.</p>
+        <form id="login-form"><label>Username<input id="login-username" autocomplete="username" required maxlength="48" autofocus></label><label>Password<input id="login-password" type="password" autocomplete="current-password" required maxlength="256"></label><button type="submit">Sign In</button></form>
+        <p class="login-footnote">Need an account or forgot your password? Contact your administrator.</p>
+      </div>
+      <div id="password-view" hidden><span class="login-eyebrow">ACCOUNT SECURITY</span><h2 id="password-title">Change Password</h2><p id="password-description" class="login-muted">Set a password that only you know.</p>
+        <form id="password-form"><label>Current Password<input id="password-current" type="password" autocomplete="current-password" required maxlength="256"></label><label>New Password<input id="password-new" type="password" autocomplete="new-password" required minlength="10" maxlength="256"></label><label>Confirm New Password<input id="password-confirm" type="password" autocomplete="new-password" required minlength="10" maxlength="256"></label><button type="submit">Save &amp; Enter MeshScope</button></form>
+        <button id="password-logout" class="login-secondary" type="button">Sign Out</button>
+      </div>
+      <p id="login-status" class="login-status" role="status" aria-live="polite"></p>
+    </section>
+  </main><script type="module" src="/static/login.js?v=users-v1"></script>
+</body></html>

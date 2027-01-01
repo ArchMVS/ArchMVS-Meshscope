@@ -1,0 +1,18 @@
+[Unit]
+Description=Mesmesh scale calibration worker on MVS
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=dell
+Group=dell
+SupplementaryGroups=docker
+ExecStart=/usr/bin/docker exec --user mvs --workdir /home/mvs/mesmesh --env OPENBLAS_NUM_THREADS=8 --env OMP_NUM_THREADS=8 mvs-cui /home/mvs/miniconda3/envs/2dgs/bin/python -u -m mesmesh.server
+ExecStop=/usr/bin/docker exec --user mvs mvs-cui /home/mvs/miniconda3/envs/2dgs/bin/python /home/mvs/mesmesh/deploy/stop_worker.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

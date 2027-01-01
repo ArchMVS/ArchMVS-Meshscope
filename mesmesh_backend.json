@@ -1,0 +1,4 @@
+{
+  "config_file": "/home/dell/.config/mesmesh/bridge.json",
+  "note": "Private token is stored in the user configuration directory, not on this shared mount."
+}

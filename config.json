@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "name": "Main Experiments",
+      "path": "/data2/cuihz/exp"
+    },
+    {
+      "name": "Painted Pottery",
+      "path": "/data2/cuihz/caitao_exp"
+    }
+  ],
+  "gt_roots": [
+    "/data/AI TASK",
+    "/data2/cuihz/meshviz-en/imports/caitao_20261212/gt_aliases"
+  ],
+  "cache_dir": "/data2/cuihz/meshviz-cache",
+  "auto_cache": true,
+  "max_faces": 300000,
+  "max_points": 500000,
+  "openmvs_full_resolution_faces": 2000000,
+  "openmvs_min_face_retention": 1.0,
+  "openmvs_boundary_weight": 100.0,
+  "openmvs_cache_on_demand": true,
+  "postprocess_cache_on_demand": true,
+  "postprocess_names": [
+    "artifact_mesh.ply",
+    "mesh_post.ply",
+    "mesh_post.obj",
+    "mesh_postprocessed.ply",
+    "mesh_postprocessed.obj",
+    "postprocess.ply",
+    "postprocess.obj",
+    "postprocessed.ply",
+    "postprocessed.obj"
+  ]
+}

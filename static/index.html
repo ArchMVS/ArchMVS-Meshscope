@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071018" />
+    <title>MeshScope · Reconstruction Observatory</title>
+    <link rel="stylesheet" href="/static/styles.css?v=shared-results-v1-users-v1" />
+    <link rel="stylesheet" href="/static/accounts.css?v=shared-results-v1-users-v1" />
+    <link rel="stylesheet" href="/static/mesh-editor.css?v=shared-results-v1" />
+    <link rel="stylesheet" href="/static/feature-dashboard.css?v=features60-v1" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/static/vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div id="app" class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <div class="eyebrow">RECONSTRUCTION OBSERVATORY</div>
+            <h1>MeshScope</h1>
+          </div>
+        </div>
+
+        <div class="account-strip"><span id="account-name">Loading account...</span><button id="account-password" type="button">Password</button><button id="account-logout" type="button">Sign Out</button></div>
+        <section class="source-section">
+          <div class="section-label-row">
+            <span class="section-label">Data Source</span>
+            <button id="toggle-source-form" class="icon-button" title="Add data source" aria-label="Add data source">+</button>
+          </div>
+          <select id="source-select" class="select-control" aria-label="Select data source"></select>
+          <form id="source-form" class="source-form hidden">
+            <input id="source-name" placeholder="Display name (optional)" autocomplete="off" />
+            <input id="source-path" placeholder="/data2/.../exp" autocomplete="off" required />
+            <div class="source-form-actions">
+              <button type="button" id="cancel-source" class="button ghost">Cancel</button>
+              <button type="submit" class="button primary">Add &amp; Scan</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.5-4.5m2.5-5A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" /></svg>
+          <input id="case-search" type="search" placeholder="Search cases..." autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </div>
+
+        <div class="case-heading">
+          <span class="section-label">CASES</span>
+          <span id="case-count" class="count-pill">0</span>
+        </div>
+        <nav id="case-list" class="case-list" aria-label="Case list"></nav>
+
+        <div class="sidebar-footer">
+          <div id="scan-state" class="scan-state"><span class="pulse"></span> Scanning</div>
+          <button id="refresh-index" class="button ghost compact">Rescan</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <div id="breadcrumb" class="breadcrumb">Select a case to begin</div>
+            <div class="title-row">
+              <h2 id="case-title">Mesh reconstruction explorer</h2>
+              <span id="group-status" class="status-badge muted">Waiting for selection</span>
+            </div>
+          </div>
+          <div class="view-tabs" role="tablist" aria-label="View modes">
+            <a href="/nvs" id="nvs-open" class="button ghost" target="_blank" rel="noopener" style="color:#7fe2d4;white-space:nowrap;text-decoration:none">Novel View Eval ↗</a>
+            <button class="view-tab active" data-mode="eval-dashboard" role="tab" aria-selected="true">Eval Overview</button>
+            <button class="view-tab" data-mode="inspect" role="tab" aria-selected="false">Raw / Post-processed</button>
+            <button class="view-tab" data-mode="compare" role="tab" aria-selected="false">Post-processed / GT</button>
+            <button class="view-tab" data-mode="eval" role="tab" aria-selected="false">Evaluation / Alignment</button>
+            <button class="view-tab" data-mode="alignment-review" role="tab" aria-selected="false">Alignment Review</button>
+            <button class="view-tab" data-mode="mesmesh" role="tab" aria-selected="false">Mesmesh · Scale</button>
+            <button class="view-tab" data-mode="features60" role="tab" aria-selected="false">Artifact Features · 60F</button>
+            <button id="admin-mode-tab" class="view-tab hidden" data-mode="admin" role="tab" aria-selected="false">Admin · Tasks</button>
+          </div>
+        </header>
+
+        <section id="features60-panel" class="features60-panel hidden" aria-label="Artifact Features 60-Frame Statistics"></section>
+        <section id="evaluation-dashboard" class="evaluation-dashboard" aria-label="Evaluation Overview">
+          <article class="eval-hero glass-panel">
+            <div class="eval-hero-copy">
+              <div class="eyebrow">ARCHMVS · EVALUATION ATLAS</div>
+              <h3>From frame count to reconstruction quality, tracked by method</h3>
+              <p>Each curve represents an artifact shape category, with input frame count on the horizontal axis and the evaluation metric on the vertical axis. By default, curves fix the same complete-case cohort and show 95% bootstrap confidence intervals.</p>
+            </div>
+            <label class="shared-toggle"><input id="eval-use-shared" type="checkbox" checked> Include reviewed results</label><button id="refresh-evaluation-dashboard" class="button ghost eval-refresh" type="button">Reload Metrics</button>
+            <dl class="eval-stat-grid">
+              <div><dt>METRICS FILES</dt><dd id="eval-stat-files">—</dd></div>
+              <div><dt>CASES</dt><dd id="eval-stat-cases">—</dd></div>
+              <div><dt>METHODS</dt><dd id="eval-stat-methods">—</dd></div>
+              <div class="warning"><dt>FLAGGED CASES</dt><dd id="eval-stat-outliers">—</dd></div>
+            </dl>
+          </article>
+
+          <section class="eval-toolbar glass-panel">
+            <div>
+              <span class="eval-control-label">METHOD COMBINATION</span>
+              <div id="eval-method-tabs" class="eval-method-tabs" role="tablist" aria-label="Evaluation methods"></div>
+            </div>
+            <div>
+              <span class="eval-control-label">CASE TYPE · /data/AI TASK</span>
+              <div id="eval-category-legend" class="eval-category-legend"></div>
+            </div>
+            <div class="eval-cohort-control">
+              <span class="eval-control-label">STATISTICAL COHORT</span>
+              <div id="eval-cohort-tabs" class="eval-cohort-tabs" role="tablist" aria-label="Statistical cohort mode">
+                <button class="eval-cohort-tab active" data-cohort="balanced" role="tab" aria-selected="true">Complete Cases · Recommended</button>
+                <button class="eval-cohort-tab" data-cohort="available" role="tab" aria-selected="false">All Available Cases</button>
+              </div>
+              <p id="eval-cohort-help" class="eval-cohort-help"></p>
+            </div>
+            <div id="eval-cohort-health" class="eval-cohort-health" aria-label="Current method sample coverage"></div>
+          </section>
+
+          <div id="eval-dashboard-status" class="eval-dashboard-status" role="status">Aggregating evaluation metrics...</div>
+          <section id="eval-chart-grid" class="eval-chart-grid" aria-label="Metric line charts"></section>
+
+          <section class="eval-outlier-panel glass-panel">
+            <div class="eval-outlier-heading">
+              <div>
+                <div class="eyebrow">QUALITY CONTROL · EXCLUDED FROM CURVES</div>
+                <h3>Extreme Evaluation Observations</h3>
+                <p>Only the specific case x method x frame observation is quarantined here; other methods and frame counts for the same case remain included. Click an item to inspect its alignment.</p>
+              </div>
+              <span id="eval-outlier-count" class="eval-outlier-count">0</span>
+            </div>
+            <div id="eval-outlier-list" class="eval-outlier-list"></div>
+          </section>
+        </section>
+
+        <section id="admin-task-panel" class="admin-panel hidden" aria-label="Admin task management">
+          <section class="admin-card glass-panel">
+            <div class="admin-heading"><div><div class="eyebrow">ADMIN WORKSPACE</div><h3>Accounts &amp; Review Progress</h3></div><button id="admin-refresh" class="button ghost" type="button">Refresh Progress</button></div>
+            <p class="admin-help">Task completion is calculated from Shared Results for the current file versions. Users can review all experiments; assignments act as personal to-do lists while everyone shares one current result per experiment.</p>
+            <form id="admin-create-user" class="admin-fields"><label>New Username<input id="admin-new-username" required minlength="3" maxlength="48" placeholder="e.g. labeler01" autocomplete="off"></label><label>Display Name<input id="admin-new-name" maxlength="80" placeholder="e.g. Alex Chen" autocomplete="off"></label><button class="button primary" type="submit">Create Standard Account</button></form>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User</th><th>Account Status</th><th>Assigned Completion</th><th>All Valid Reviews</th><th>Actions</th></tr></thead><tbody id="admin-user-rows"></tbody></table></div>
+            <p id="admin-status" class="admin-help" role="status">Loading accounts...</p>
+          </section>
+          <section class="admin-card glass-panel">
+            <div class="admin-heading"><h3>Batch Assign Review Tasks</h3><span id="admin-candidate-count" class="admin-help">Select users and experiment scope</span></div>
+            <div id="admin-assignees" class="admin-assignees" aria-label="Users receiving tasks"></div>
+            <div class="admin-fields"><label>Data Source<select id="admin-filter-sourceId"></select></label><label>Case<select id="admin-filter-case"></select></label><label>Pose<select id="admin-filter-poseSource"></select></label><label>Method<select id="admin-filter-method"></select></label><label>Source<select id="admin-filter-sourceGroup"></select></label><label>Frames<select id="admin-filter-frameCount"></select></label></div>
+            <pre id="admin-candidate-preview" class="admin-preview"></pre>
+            <div class="admin-actions"><button id="admin-assign" class="button primary" type="button" disabled>Assign All Filtered to Selected Users</button><button id="admin-unassign" class="button ghost" type="button" disabled>Revoke Assignments</button></div>
+            <p class="admin-help">Every selected user receives this batch of experiments; all users share the review results. Re-assigning does not clear reviews, and revoking keeps recorded verdicts.</p>
+          </section>
+          <section class="admin-card glass-panel">
+            <div class="admin-heading"><h3>Per-Group Review Status</h3></div>
+            <div class="admin-fields"><label>Inspect User or History<select id="admin-detail-user"></select></label><label>Scope<select id="admin-detail-scope"><option value="assigned">Assigned Tasks</option><option value="all">All Reviews &amp; Tasks</option></select></label><label>Verdict<select id="admin-detail-status"><option value="">All</option><option value="unchecked">Unchecked / Needs Re-review</option><option value="ok">OK</option><option value="problem">Issue</option><option value="stale">Files Updated · Needs Re-review</option></select></label><label>Search Case or Method<input id="admin-detail-search" type="search" placeholder="Search review records"></label></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Case / Method</th><th>Source / Frames</th><th>Verdict</th><th>Last Saved</th><th>Open Experiment</th></tr></thead><tbody id="admin-detail-rows"></tbody></table></div>
+            <div class="admin-pager"><span id="admin-detail-page">0 groups</span><div><button id="admin-detail-previous" class="button ghost compact" type="button">Previous</button><button id="admin-detail-next" class="button ghost compact" type="button">Next</button></div></div>
+          </section>
+        </section>
+
+        <section id="alignment-review" class="alignment-review hidden" aria-label="Alignment review queue">
+          <section class="review-toolbar glass-panel">
+            <div class="review-heading"><div><div class="eyebrow">ALIGNMENT REVIEW</div><h3>Group-by-Group Alignment Review</h3><small id="review-background-evaluation" class="review-updated" role="status"></small></div><div class="review-heading-actions"><label class="review-task-toggle"><input id="review-assigned-only" type="checkbox">My assigned tasks only <span id="review-task-count"></span></label><span id="review-progress" role="status">Loading review records...</span><button id="review-toggle-filters" class="button ghost compact" type="button" aria-expanded="false" aria-controls="review-filters">Filters · All</button></div></div>
+            <div id="review-filters" class="review-filters hidden">
+              <label>Case<select id="review-filter-case" class="select-control" aria-label="Filter case"></select></label>
+              <label>Pose<select id="review-filter-poseSource" class="select-control" aria-label="Filter pose source"></select></label>
+              <label>Method<select id="review-filter-method" class="select-control" aria-label="Filter method"></select></label>
+              <label>Source<select id="review-filter-sourceGroup" class="select-control" aria-label="Filter source"></select></label>
+              <label>Frames<select id="review-filter-frameCount" class="select-control" aria-label="Filter frame count"></select></label>
+              <label>Review Status<select id="review-filter-status" class="select-control" aria-label="Filter review status"><option value="">All</option><option value="unchecked">Unchecked</option><option value="manual">Manual Correction</option><option value="problem">Issue</option><option value="ok">OK</option></select></label>
+              <button id="review-clear-filters" class="button ghost" type="button">Clear Filters</button>
+            </div>
+          </section>
+          <div class="review-navigation glass-panel">
+            <div class="review-step"><button id="review-previous" class="button ghost" type="button" disabled>← Previous</button><strong id="review-position" aria-live="polite">0 / 0</strong><button id="review-next" class="button ghost" type="button" disabled>Next →</button></div>
+            <div class="review-verdicts"><button id="review-ok" class="button review-ok" type="button" disabled>1 · OK</button><button id="review-problem" class="button review-problem" type="button" disabled>2 · Issue</button><button id="review-unchecked" class="button ghost" type="button" disabled>Reset to Unchecked</button><button id="review-open-editor" class="button ghost" type="button" disabled>Manual Correction · Crop &amp; Align</button></div>
+          </div>
+          <div class="review-grid">
+            <article class="viewer-card glass-panel review-viewer">
+              <div class="review-viewer-head"><div><h3 id="review-identity">Loading experiment...</h3><div class="evaluation-legend"><span class="prediction-legend">● Prediction</span><span class="ground-truth-legend">● GT</span><span>Aligned coords · Shared framing</span><label class="review-correction-toggle"><input id="review-use-correction" type="checkbox" disabled> Show shared correction</label></div></div><button id="review-reset-camera" class="button ghost compact" type="button">Reset View</button></div>
+              <div id="viewport-review" class="viewport">
+                <div class="viewport-grid"></div>
+                <div id="loading-review" class="loading-layer hidden"><div class="loader-ring"></div><strong>Preparing overlay</strong><span class="loading-message">Loading files</span><div class="progress-track"><i></i></div></div>
+                <div id="missing-review" class="missing-layer"><span class="missing-glyph">◇</span><strong>Select a review queue</strong><small>Prediction and GT overlay</small></div>
+                <div class="viewport-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · ← → to step</div>
+              </div>
+              <div id="model-stats-review" class="model-stats"><span>Not loaded</span></div>
+            </article>
+            <aside class="review-results glass-panel" aria-label="Current overlay evaluation results">
+              <span id="review-state" class="review-state" data-status="unchecked">Unchecked</span>
+              <p id="review-updated" class="review-updated">Review results are shared across all accounts</p>
+              <h3>Evaluation Results</h3><p id="review-metrics-status" class="review-metrics-status" role="status">-</p>
+              <dl id="review-metrics" class="review-metrics"></dl>
+              <a id="review-main-link" class="button ghost review-main-link hidden" target="_blank" rel="noopener">Open frame in main view ↗</a>
+              <button id="review-retry" class="button ghost" type="button">Refresh / Retry</button>
+              <details id="review-raw-details" class="review-raw-details hidden"><summary>Full Metrics &amp; Alignment Parameters</summary><pre id="review-raw-json"></pre></details>
+            </aside>
+          </div>
+          <section id="review-originals" class="review-originals" aria-label="Raw GT and segmented mesh">
+            <div class="review-original-heading"><div><h3>Raw GT &amp; Segmented Mesh</h3><p id="review-original-identity">Waiting for experiment selection</p></div><button id="review-original-retry" class="button ghost compact" type="button">Retry Raw Models</button></div>
+            <div id="review-original-grid" class="review-original-grid">
+              <article class="viewer-card glass-panel" aria-label="Raw GT mesh">
+                <div class="review-viewer-head"><div><h3>Raw GT</h3><p id="review-original-label-gt" class="review-original-label">-</p></div><div class="review-original-actions"><a id="review-original-download-gt" class="button ghost compact hidden" download>Download Source</a><button id="review-original-reset-gt" class="button ghost compact" type="button">Reset GT View</button></div></div>
+                <div id="viewport-review-gt" class="viewport">
+                  <div class="viewport-grid"></div>
+                  <div id="loading-review-gt" class="loading-layer hidden"><div class="loader-ring"></div><strong>Preparing raw GT</strong><span class="loading-message">Loading files</span><div class="progress-track"><i></i></div></div>
+                  <div id="missing-review-gt" class="missing-layer"><span class="missing-glyph">◇</span><strong>Waiting for experiment</strong><small></small></div>
+                  <div class="viewport-hint">Original colors · Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+                </div>
+                <div id="model-stats-review-gt" class="model-stats"><span>Not loaded</span></div>
+              </article>
+              <article class="viewer-card glass-panel" aria-label="Generated segmented mesh">
+                <div class="review-viewer-head"><div><h3>Segmented Mesh</h3><p id="review-original-label-seg" class="review-original-label">-</p></div><div class="review-original-actions"><label class="fragment-toggle"><input id="review-highlight-fragments" type="checkbox">Highlight floating fragments</label><span id="review-fragments-status" class="fragment-status" role="status">Check to highlight small disconnected fragments in yellow</span><button id="review-clean-fragments" class="button ghost compact hidden" type="button" title="Open Manual Correction and re-detect on the current corrected mesh" disabled>Clean in Correction</button><a id="review-original-download-seg" class="button ghost compact hidden" download>Download Source</a><button id="review-original-reset-seg" class="button ghost compact" type="button">Reset Seg View</button></div></div>
+                <div id="viewport-review-seg" class="viewport">
+                  <div class="viewport-grid"></div>
+                  <div id="loading-review-seg" class="loading-layer hidden"><div class="loader-ring"></div><strong>Preparing segmented mesh</strong><span class="loading-message">Loading files</span><div class="progress-track"><i></i></div></div>
+                  <div id="missing-review-seg" class="missing-layer"><span class="missing-glyph">◇</span><strong>Waiting for experiment</strong><small></small></div>
+                  <div class="viewport-hint">Original colors · Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+                </div>
+                <div id="model-stats-review-seg" class="model-stats"><span>Not loaded</span></div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="empty-state" class="empty-state hidden">
+          <div class="empty-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="empty-cube"><i></i><i></i><i></i></div>
+          </div>
+          <div class="eyebrow">READY TO EXPLORE</div>
+          <h3>Select a case from the sidebar</h3>
+          <p>Filter step by step by pose source, reconstruction method, source group, and frame count. After rescanning, new or updated meshes are automatically optimized in the background and cached on data2.</p>
+        </section>
+
+        <div id="case-workspace" class="case-workspace hidden"><section id="shared-result-panel" class="shared-result-panel glass-panel" aria-label="Shared review results"><div><span id="shared-result-state" class="review-state">Loading shared results...</span><span id="shared-result-description" class="shared-result-description"></span></div><label class="shared-toggle"><input id="shared-result-toggle" type="checkbox" checked> Show reviewed results</label></section>
+          <section class="dimension-bar glass-panel">
+            <label>
+              <span>Pose Source</span>
+              <select id="pose-filter" class="select-control"></select>
+            </label>
+            <label>
+              <span>Method</span>
+              <select id="method-filter" class="select-control"></select>
+            </label>
+            <label>
+              <span>SOURCE</span>
+              <select id="group-filter" class="select-control"></select>
+            </label>
+            <div class="frames-block">
+              <span>FRAME GROUP</span>
+              <div id="frame-chips" class="frame-chips"></div>
+            </div>
+          </section>
+
+          <section id="evaluation-panel" class="evaluation-panel glass-panel hidden" aria-label="Evaluation metrics">
+            <div class="evaluation-heading">
+              <div>
+                <div class="eyebrow">EVALUATION</div>
+                <h3>Evaluation Metrics &amp; Alignment</h3>
+              </div>
+              <div class="evaluation-actions">
+                <label class="evaluation-overlay"><input id="evaluation-overlay" type="checkbox" /> Prediction + GT Overlay</label>
+                <a id="evaluation-metrics-download" class="button ghost evaluation-json-download hidden" download="metrics.json">Download metrics.json</a>
+                <button id="refresh-evaluation" class="button ghost" type="button">Refresh Evaluation</button>
+              </div>
+            </div>
+            <p id="evaluation-status" class="evaluation-status" role="status">Reading evaluation directory...</p>
+            <div class="evaluation-legend"><span class="prediction-legend">● Aligned Prediction (Red)</span><span class="ground-truth-legend">● Aligned GT (Green)</span><span>Full vertex/face count · Native aligned coordinates · Shared camera framing</span></div>
+            <div id="evaluation-metrics" class="evaluation-metrics"></div>
+            <details id="evaluation-raw-details" class="evaluation-raw-details hidden"><summary>Full Metrics &amp; Alignment Parameters</summary><pre id="evaluation-raw-json"></pre></details>
+          </section>
+
+          <section id="mesmesh-panel" class="mm-panel glass-panel hidden" aria-label="Mesmesh scale calibration and artifact measurement">
+            <div class="mm-calibration">
+              <div class="eyebrow">MESMESH · METRIC CALIBRATION</div>
+              <h3>From checkerboard squares to real-world scale</h3>
+              <p class="mm-intro">Recover metric scale from the raw mesh and COLMAP cameras; both raw and segmented meshes share the same calibration.</p>
+              <div class="mm-scale"><strong id="mm-scale-value">—</strong><span id="mm-scale-state">Uncalibrated · Model units</span></div>
+              <div id="mm-quality" class="mm-quality">Default square size: 1 x 1 cm</div>
+              <label class="mm-field">Raw mesh for calibration<select id="mm-raw" class="select-control" aria-label="Raw mesh for calibration"></select></label>
+              <div class="mm-input-row"><label class="mm-field">Square side (cm)<input id="mm-square" type="number" min="0.01" max="100" step="0.01" value="1" /></label><label class="mm-field">Measurement unit<select id="mm-unit" class="select-control"><option value="cm">cm · Centimeters</option><option value="mm">mm · Millimeters</option><option value="m">m · Meters</option></select></label></div>
+              <button id="mm-calibrate" type="button" class="button primary mm-primary">Recover True Scale</button>
+              <progress id="mm-progress" class="mm-progress hidden" max="100" value="0" aria-label="Calibration progress"></progress>
+              <p id="mm-status" class="mm-status" role="status">Select a COLMAP + 2DGS group to begin</p>
+              <details class="mm-advanced"><summary>Calibration Parameters</summary><div class="mm-input-row"><label class="mm-field">Sampled views<input id="mm-views" type="number" min="3" max="64" value="24" /></label><label class="mm-field">Render width (px)<input id="mm-width" type="number" min="800" max="3200" step="100" value="2200" /></label></div><p>Automatically detects two-column scale bars and standard checkerboards. You can also specify inner corner counts for standard checkerboards.</p><div class="mm-input-row"><label class="mm-field">Inner corner cols<input id="mm-grid-cols" type="number" min="3" max="30" placeholder="Auto" /></label><label class="mm-field">Inner corner rows<input id="mm-grid-rows" type="number" min="3" max="30" placeholder="Auto" /></label></div></details>
+            </div>
+            <div class="mm-measurement">
+              <div class="mm-measurement-heading"><div><div class="eyebrow">ARTIFACT MEASUREMENT</div><h3>Pick surface points to record dimensions</h3></div><span class="count-pill" id="mm-record-count">0</span></div>
+              <div class="mm-tools" role="group" aria-label="Measurement tools"><button type="button" class="button ghost active" data-mm-tool="orbit" aria-pressed="true">Orbit</button><button type="button" class="button ghost" data-mm-tool="distance" aria-pressed="false">2-Point Distance</button><button type="button" class="button ghost" data-mm-tool="polyline" aria-pressed="false">Polyline Length</button><button type="button" class="button ghost" data-mm-tool="angle" aria-pressed="false">3-Point Angle</button></div>
+              <p id="mm-pick-help" class="mm-pick-help">Choose a measurement tool, then click on the surface of either mesh to pick points.</p>
+              <div class="mm-edit-tools"><button id="mm-finish" type="button" class="button ghost compact" disabled>Finish Polyline</button><button id="mm-cancel" type="button" class="button ghost compact" disabled>Cancel Picking</button><button id="mm-undo" type="button" class="button ghost compact" disabled>Undo Last</button></div>
+              <div id="mm-records" class="mm-records" aria-live="polite"></div>
+              <div class="mm-bottom-tools"><label class="mm-target">Target mesh<select id="mm-target" class="select-control"><option value="b">Right mesh</option><option value="a">Left mesh</option></select></label><button id="mm-bounds" class="button ghost compact" type="button">XYZ Bounding Box</button><button id="mm-export-mesh" class="button ghost compact" type="button" disabled>Download cm-Scale PLY</button><button id="mm-json" class="button ghost compact" type="button">Export JSON</button><button id="mm-csv" class="button ghost compact" type="button">Export CSV</button></div>
+              <p class="mm-footnote">Surface picks intersect the full-resolution source mesh. Polylines sum straight segments between picked points; XYZ dimensions follow world axes (segmented mesh recommended). Exported PLY models use centimeters.</p>
+            </div>
+            <details class="mm-evidence-details"><summary>Calibration Evidence · Camera Renders &amp; Corners</summary><div id="mm-evidence" class="mm-evidence">Run calibration to inspect camera renders, detected corners, and the quality report.</div></details>
+          </section>
+
+          <div id="mm-livebar" class="mm-livebar glass-panel hidden" aria-label="Mesh measurement toolbar">
+            <span class="mm-live-brand">MESMESH</span><select id="mm-live-tool" class="select-control" aria-label="Active measurement tool"><option value="orbit">Orbit Model</option><option value="distance">2-Point Distance</option><option value="polyline">Polyline Length</option><option value="angle">3-Point Angle</option></select><span id="mm-live-value">Select a tool to start picking</span><button id="mm-camera-view" class="button ghost compact" type="button">Capture View</button><button id="mm-live-finish" class="button ghost compact" type="button" disabled>Finish Polyline</button><button id="mm-live-cancel" class="button ghost compact" type="button" disabled>Cancel Picking</button>
+          </div>
+          <section class="content-grid">
+            <div class="viewer-column">
+              <article id="viewer-card-a" class="viewer-card glass-panel">
+                <div class="viewer-head">
+                  <div>
+                    <div id="viewer-kicker-a" class="viewer-kicker">RECONSTRUCTION</div>
+                    <h3 id="viewer-title-a">Raw Mesh</h3>
+                  </div>
+                  <div class="viewer-actions">
+                    <button class="tool-button active" data-viewer="a" data-action="poses" title="Camera poses">
+                      <svg viewBox="0 0 24 24"><path d="M4 8h11v9H4zM15 11l5-3v9l-5-3z" /></svg><span>Poses</span>
+                    </button>
+                    <button class="tool-button" data-viewer="a" data-action="wireframe" title="Wireframe">
+                      <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm9 5v8l-9 5-9-5V8m9 5v8" /></svg><span>Wireframe</span>
+                    </button>
+                    <button class="tool-button icon-only" data-viewer="a" data-action="reset" title="Reset view">
+                      <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5.1 15A8 8 0 0 0 18 18m.9-9A8 8 0 0 0 6 6" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="asset-row">
+                  <select id="asset-select-a" class="asset-select" aria-label="Left mesh"></select>
+                  <div id="asset-badges-a" class="asset-badges"></div>
+                  <a id="asset-download-a" class="tool-button mesh-download-button" aria-disabled="true" tabindex="-1" title="Select a mesh to download its source file" download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg><span>Download Raw Mesh</span>
+                  </a>
+                </div>
+                <div id="viewport-a" class="viewport">
+                  <div class="viewport-grid"></div>
+                  <div id="loading-a" class="loading-layer hidden">
+                    <div class="loader-ring"></div>
+                    <strong>Preparing mesh</strong>
+                    <span class="loading-message">Loading file</span>
+                    <div class="progress-track"><i></i></div>
+                  </div>
+                  <div id="missing-a" class="missing-layer hidden">
+                    <span class="missing-glyph">◇</span><strong>No mesh available</strong><small></small>
+                  </div>
+                  <div class="viewport-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+                </div>
+                <div id="model-stats-a" class="model-stats"><span>Not loaded</span></div>
+              </article>
+            </div>
+
+            <div class="link-column">
+              <div class="link-line"></div>
+              <button id="sync-cameras" class="sync-button active" title="Sync cameras between both views">
+                <svg viewBox="0 0 24 24"><path d="M9 7H6a4 4 0 0 0 0 8h3m6-8h3a4 4 0 0 1 0 8h-3m-7-3h8" /></svg>
+              </button>
+            </div>
+
+            <div class="viewer-column">
+              <article id="viewer-card-b" class="viewer-card glass-panel">
+                <div class="viewer-head">
+                  <div>
+                    <div id="viewer-kicker-b" class="viewer-kicker accent">POSTPROCESS</div>
+                    <h3 id="viewer-title-b">Post-processed Mesh</h3>
+                  </div>
+                  <div class="viewer-actions">
+                    <button class="tool-button active" data-viewer="b" data-action="poses" title="Camera poses">
+                      <svg viewBox="0 0 24 24"><path d="M4 8h11v9H4zM15 11l5-3v9l-5-3z" /></svg><span>Poses</span>
+                    </button>
+                    <button class="tool-button" data-viewer="b" data-action="wireframe" title="Wireframe">
+                      <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm9 5v8l-9 5-9-5V8m9 5v8" /></svg><span>Wireframe</span>
+                    </button>
+                    <button class="tool-button icon-only" data-viewer="b" data-action="reset" title="Reset view">
+                      <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5.1 15A8 8 0 0 0 18 18m.9-9A8 8 0 0 0 6 6" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="asset-row">
+                  <select id="asset-select-b" class="asset-select" aria-label="Right mesh"></select>
+                  <div id="asset-badges-b" class="asset-badges"></div>
+                  <a id="asset-download-b" class="tool-button mesh-download-button" aria-disabled="true" tabindex="-1" title="Select a mesh to download its source file" download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg><span>Download Raw Mesh</span>
+                  </a>
+                </div>
+                <div id="viewport-b" class="viewport">
+                  <div class="viewport-grid"></div>
+                  <div id="loading-b" class="loading-layer hidden">
+                    <div class="loader-ring"></div>
+                    <strong>Preparing mesh</strong>
+                    <span class="loading-message">Loading file</span>
+                    <div class="progress-track"><i></i></div>
+                  </div>
+                  <div id="missing-b" class="missing-layer hidden">
+                    <span class="missing-glyph">◇</span><strong>No mesh available</strong><small></small>
+                  </div>
+                  <div class="viewport-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+                </div>
+                <div id="model-stats-b" class="model-stats"><span>Not loaded</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="detail-strip glass-panel">
+            <div class="thumb-wrap">
+              <img id="frame-thumb" alt="Input frame preview" />
+              <div id="thumb-empty" class="thumb-empty">No preview</div>
+            </div>
+            <div class="detail-primary">
+              <div class="eyebrow">ACTIVE FRAME GROUP</div>
+              <h3 id="detail-title">—</h3>
+              <p id="detail-path">—</p>
+            </div>
+            <dl class="detail-metrics">
+              <div><dt>IMAGES</dt><dd id="metric-images">—</dd></div>
+              <div><dt>MESHES</dt><dd id="metric-meshes">—</dd></div>
+              <div><dt>CAMERAS</dt><dd id="metric-cameras">—</dd></div>
+              <div><dt>CACHE</dt><dd id="metric-cache">On demand</dd></div>
+            </dl>
+          </section>
+          <details class="mesh-downloads glass-panel">
+            <summary>Raw Mesh Downloads for This Group <span id="mesh-download-count" class="count-pill">0</span></summary>
+            <p class="mesh-download-help">Each button downloads the original source file with full format and precision, without waiting for preview loading.</p>
+            <div id="mesh-download-list" class="mesh-download-list"></div>
+          </details>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+    <dialog id="admin-credentials" class="admin-credential"><h3>Temporary Account Password</h3><pre id="admin-credential-text"></pre><p>Share the username and temporary password with the user. They must change it on first sign-in.</p><button id="admin-credential-close" class="button primary" type="button">Saved, Close</button></dialog>
+    <dialog id="mesh-editor-dialog" class="mesh-editor-dialog" aria-label="Manual Mesh Correction">
+      <header class="editor-header"><div><div class="eyebrow">MANUAL MESH CORRECTION</div><h3>Crop &amp; Manual Alignment <span id="editor-dirty">Editing shared correction</span></h3><p id="editor-identity"></p></div><div class="editor-header-actions"><button id="editor-discard-close" class="button ghost hidden" type="button">Discard &amp; Close</button><button id="editor-close" class="button ghost" type="button">Close</button></div></header>
+      <div class="editor-toolbar" role="group" aria-label="Mesh editing tools"><button class="button ghost active" data-editor-mode="browse" type="button">V · Browse</button><button class="button ghost" data-editor-mode="translate" type="button">W · Translate</button><button class="button ghost" data-editor-mode="rotate" type="button">E · Rotate</button><button class="button ghost" data-editor-mode="scale" type="button">R · Uniform Scale</button><button class="button ghost" data-editor-mode="box" type="button">B · Box Select</button><button id="editor-undo" class="button ghost" type="button" disabled>Undo</button><button id="editor-redo" class="button ghost" type="button" disabled>Redo</button><button id="editor-fit" class="button ghost" type="button">Fit View</button></div>
+      <div class="editor-grid"><section class="editor-canvas-panel">
+        <div id="viewport-editor" class="viewport"><div class="viewport-grid"></div><div id="editor-selection-box" class="editor-selection-box hidden"></div>
+          <div id="loading-editor" class="loading-layer hidden"><div class="loader-ring"></div><strong>Loading full mesh</strong><span class="loading-message">Preparing editor</span><div class="progress-track"><i></i></div></div>
+          <div id="missing-editor" class="missing-layer"><span class="missing-glyph">◇</span><strong>Preparing Manual Correction</strong><small>Edit Seg only; GT is locked</small></div>
+          <div class="viewport-hint">Red Seg editable · Green GT locked · Blue faces selected for deletion</div>
+        </div><div id="model-stats-editor" class="hidden"></div><div id="editor-face-count" class="editor-face-count">Loading mesh...</div>
+      </section><aside class="editor-settings">
+        <h4>Transform Fine-Tuning</h4><p>Translation uses GT coordinate units; rotation is in degrees.</p>
+        <div class="editor-number-grid"><label>Translate X<input id="editor-tx" type="number" step="any" value="0"></label><label>Translate Y<input id="editor-ty" type="number" step="any" value="0"></label><label>Translate Z<input id="editor-tz" type="number" step="any" value="0"></label><label>Rotate X<input id="editor-rx" type="number" step="0.1" value="0"></label><label>Rotate Y<input id="editor-ry" type="number" step="0.1" value="0"></label><label>Rotate Z<input id="editor-rz" type="number" step="0.1" value="0"></label></div>
+        <label class="editor-scale">Uniform Scale<input id="editor-scale" type="number" min="0.01" max="100" step="0.01" value="1"></label>
+        <button id="editor-apply-numbers" class="button ghost" type="button">Apply Values</button>
+        <div class="editor-gt-controls"><label><input id="editor-show-gt" type="checkbox" checked> Show locked GT</label><label>GT Opacity<input id="editor-opacity" type="range" min="0.1" max="1" step="0.05" value="0.6"></label></div>
+        <h4>Clean Excess Geometry</h4>
+        <label class="fragment-toggle"><input id="editor-highlight-fragments" type="checkbox">Highlight floating fragments</label>
+        <p id="editor-fragments-status" class="fragment-status" role="status">Check to highlight small disconnected fragments in yellow</p>
+        <button id="editor-delete-fragments" class="button review-problem" type="button" aria-describedby="editor-fragments-status editor-fragments-help" disabled>Delete All Highlighted Fragments</button>
+        <p id="editor-fragments-help">Yellow marks small connected components at most 1% of the main body face count (minimum 1 face). Deletion affects only yellow faces, supports undo, and takes effect on save.</p>
+        <p id="editor-selection-count">Box selection passes through the mesh. Verify the blue highlight before deleting.</p><div class="editor-selection-actions"><button id="editor-delete" class="button review-problem" type="button" disabled>Delete Selected</button><button id="editor-clear-selection" class="button ghost" type="button" disabled>Clear Selection</button></div>
+        <h4>Auto-Alignment Scope</h4><label class="editor-alignment-label" for="editor-alignment-strength">Alignment Factor <output id="editor-alignment-strength-value">0.50</output></label><input id="editor-alignment-strength" class="editor-alignment-range" type="range" min="0" max="1" step="0.01" value="0.5" aria-describedby="editor-alignment-strength-help"><div class="editor-alignment-endpoints"><span>0 · Local ICP</span><span>1 · Original MVS</span></div><p id="editor-alignment-strength-help"></p><button id="editor-auto-align" class="button primary" type="button">Suggest Auto-Alignment</button><button id="editor-alignment-cancel" class="button ghost hidden" type="button">Cancel Auto-Alignment</button><div id="editor-alignment-preview" class="editor-alignment-preview hidden"><label>Preview Candidate<select id="editor-alignment-candidate" aria-label="Auto-alignment candidate"></select></label><p>Currently previewing; once applied, you can continue editing, undoing, and saving.</p><div><button id="editor-alignment-apply" class="button primary" type="button">Apply Suggestion</button><button id="editor-alignment-discard" class="button ghost" type="button">Discard</button></div></div><button id="editor-refine" class="button ghost" type="button">Local Refinement (ICP)</button><button id="editor-reset" class="button ghost" type="button">Reset to Initial Mesh &amp; Pose</button>
+        <h4>Correction Evaluation</h4><p id="editor-background-evaluation" role="status">Auto-evaluates in background after saving</p><p id="editor-metrics">Automatically queued on save so you can move straight to the next item.</p>
+        <button id="editor-evaluate" class="button primary" type="button" disabled>Resubmit Background Evaluation</button><p>Saving automatically queues evaluation while preserving the manual pose. You can move to the next item without waiting.</p>
+        <a id="editor-evaluation-download" class="button ghost hidden" download>Download Metrics &amp; Renders</a><a id="editor-original-download" class="button ghost hidden" download>Download Pre-Save Raw Seg</a>
+      </aside></div><footer class="editor-footer"><div id="editor-status" class="editor-status" role="status">Loading editor...</div><div class="editor-footer-actions"><a id="editor-download" class="button ghost hidden" download>Download Corrected PLY</a><button id="editor-save" class="button ghost" type="button">Save Shared Correction</button><button id="editor-save-next" class="button primary" type="button">Save &amp; Next</button></div></footer>
+    </dialog>
+    <script type="module" src="/static/app.js?v=fragments-v2-nvs-1"></script>
+  </body>
+</html>
