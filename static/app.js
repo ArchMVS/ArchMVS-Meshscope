@@ -1,13 +1,13 @@
 import * as THREE from "three";
-import { OrbitControls } from "/static/vendor/OrbitControls.js";
-import { GLTFLoader } from "/static/vendor/GLTFLoader.js";
-import { MesmeshTools } from "/static/mesmesh.js?v=mesmesh-v1";
-import { AlignmentReview } from "/static/alignment-review.js?v=fragments-v2";
-import { AdminTasks } from "/static/admin-tasks.js?v=shared-results-v1";
-import { correctionAsset } from "/static/mesh-editor.js?v=fragments-v2";
-import { usableSharedCorrection,sharedReviewLabel,sharedEvaluation } from "/static/shared-result-view.js?v=batch-automatic-v1";
-import { backgroundEvaluationStatus } from "/static/evaluation-status.js?v=background-eval-v1";
-import { FeatureDashboard } from "/static/feature-dashboard.js?v=features60-v2";
+import { OrbitControls } from "./vendor/OrbitControls.js";
+import { GLTFLoader } from "./vendor/GLTFLoader.js";
+import { MesmeshTools } from "./mesmesh.js?v=mesmesh-v1";
+import { AlignmentReview } from "./alignment-review.js?v=fragments-v2";
+import { AdminTasks } from "./admin-tasks.js?v=shared-results-v1";
+import { correctionAsset } from "./mesh-editor.js?v=fragments-v2";
+import { usableSharedCorrection,sharedReviewLabel,sharedEvaluation } from "./shared-result-view.js?v=batch-automatic-v1";
+import { backgroundEvaluationStatus } from "./evaluation-status.js?v=background-eval-v1";
+import { FeatureDashboard } from "./feature-dashboard.js?v=features60-v2";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -630,7 +630,7 @@ document.getElementById("nvs-open")?.addEventListener("click", event => {
   const shared = isDashboard ? document.getElementById("eval-use-shared").checked : state.useSharedResults;
   const query = new URLSearchParams({mode: shared ? "shared" : "original"});
   if (group && !isDashboard) query.set("group", group);
-  event.currentTarget.href = "/nvs?" + query;
+  event.currentTarget.href = (window.__MESHSCOPE_STATIC__ ? "./nvs.html?" : "/nvs?") + query;
 });
 
 function setViewMode(mode) {
@@ -875,7 +875,7 @@ function renderMode() {
     $("#evaluation-dashboard").classList.add("hidden");
     $("#case-workspace").classList.add("hidden");
     $("#empty-state").classList.add("hidden");
-    $("#breadcrumb").textContent = "/data/AI TASK · COLMAP · 60 frames";
+    $("#breadcrumb").textContent = window.__MESHSCOPE_STATIC__ ? "ArchMVS · COLMAP · 60 frames" : "/data/AI TASK · COLMAP · 60 frames";
     $("#case-title").textContent = "Artifact Features & Foreground Segmentation";
     $("#group-status").textContent = "API + SAM2";
     $("#group-status").classList.remove("muted");
@@ -900,7 +900,7 @@ function renderMode() {
   if (isDashboard) {
     $("#case-workspace").classList.add("hidden");
     $("#empty-state").classList.add("hidden");
-    $("#breadcrumb").textContent = "/data/AI TASK · Category Statistics";
+    $("#breadcrumb").textContent = window.__MESHSCOPE_STATIC__ ? "ArchMVS · Category Statistics" : "/data/AI TASK · Category Statistics";
     $("#case-title").textContent = "Evaluation Atlas";
     $("#group-status").textContent = state.evaluationDashboard ? `${state.evaluationDashboard.stats.methods} METHODS` : "BUILDING";
     $("#group-status").classList.toggle("muted", !state.evaluationDashboard);
@@ -1009,7 +1009,7 @@ function renderEvaluationMetrics(data) {
   const files = data.assets?.length || 0;
   status.textContent = data.displayedCorrection?`${data.displayedCorrection.statistics.automaticAlignment?"Shared Auto-Alignment Result":"Shared Manual Correction"} · ${backgroundEvaluationStatus(data.displayedCorrection)}`:data.previewNote || data.metricsError || (!data.available
     ? "No evaluation directory found for this experiment yet. Click Refresh once evaluation finishes, or wait for auto-update."
-    : metrics ? `Loaded metrics.json · ${files}/2 aligned files · Auto-checks every 15s`
+    : metrics ? (window.__MESHSCOPE_STATIC__ ? `Loaded metrics.json · ${files}/2 aligned files · Static archive` : `Loaded metrics.json · ${files}/2 aligned files · Auto-checks every 15s`)
     : `Evaluation directory found, metrics.json not generated yet · ${files}/2 aligned files`);
   const download = $("#evaluation-metrics-download");
   download.classList.toggle("hidden", !data.metricsAvailable);
@@ -1085,7 +1085,7 @@ function renderDetails(group) {
   const empty = $("#thumb-empty");
   const imageId = group.estimageId || group.thumbnailId;
   if (imageId) {
-    thumb.src = `/api/images/${encodeURIComponent(imageId)}`;
+    thumb.src = window.__meshscopeImageUrl ? window.__meshscopeImageUrl(imageId) : `/api/images/${encodeURIComponent(imageId)}`;
     thumb.classList.remove("hidden");
     empty.classList.add("hidden");
   } else {
@@ -1128,10 +1128,11 @@ function renderCases() {
     const methods = unique(entries.map((entry) => entry.method));
     const initials = name.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase() || "3D";
     const key = `${state.sourceId}::${name}`;
+    const has3d = window.__meshscopeFeaturedSet?.has(name);
     return `
       <button class="case-item ${key === state.caseKey ? "active" : ""}" data-case="${escapeHtml(name)}" data-case-key="${escapeHtml(key)}">
         <span class="case-icon">${escapeHtml(initials)}</span>
-        <span><span class="case-name">${escapeHtml(name)}</span><span class="case-meta">${methods.length} METHODS · ${frameGroups.length} SETS</span></span>
+        <span><span class="case-name">${escapeHtml(name)}${has3d ? ' <em class="featured-3d-badge">3D</em>' : ""}</span><span class="case-meta">${methods.length} METHODS · ${frameGroups.length} SETS</span></span>
         <span class="case-arrow">›</span>
       </button>`;
   }).join("") : `<div class="no-cases">No matching cases</div>`;
@@ -1326,8 +1327,18 @@ async function startAccount() {
   } catch (error) { toast(error.message, "error", 9000); }
 }
 startAccount();
-window.setInterval(() => {
-  if (state.mode === "eval" && state.activeGroup && !document.hidden && !$("#refresh-evaluation").disabled) loadEvaluation();
-  if(["inspect","compare"].includes(state.mode)&&state.activeGroup&&!document.hidden&&!state.sharedLoading)loadSharedResult();
-  if(state.mode==="eval-dashboard"&&!document.hidden&&!$("#refresh-evaluation-dashboard").disabled)loadEvaluationDashboard(false);
-}, 15_000);
+if (!window.__MESHSCOPE_STATIC__) {
+  window.setInterval(() => {
+    if (state.mode === "eval" && state.activeGroup && !document.hidden && !$("#refresh-evaluation").disabled) loadEvaluation();
+    if(["inspect","compare"].includes(state.mode)&&state.activeGroup&&!document.hidden&&!state.sharedLoading)loadSharedResult();
+    if(state.mode==="eval-dashboard"&&!document.hidden&&!$("#refresh-evaluation-dashboard").disabled)loadEvaluationDashboard(false);
+  }, 15_000);
+}
+window.__meshscopeSelectShowcase = (caseName, prefer = {}, mode = "compare") => {
+  const match = state.index?.groups?.find((g) => g.case === caseName);
+  if (!match) return;
+  state.sourceId = match.sourceId;
+  renderSources();
+  setViewMode(mode);
+  selectCase(caseName, prefer);
+};

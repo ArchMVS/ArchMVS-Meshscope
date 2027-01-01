@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novel View Evaluation · MeshScope</title>
+<link rel="stylesheet" href="./static/nvs.css?v=3">
+<link rel="stylesheet" href="./static/static-pages.css?v=ghpages-v1">
+<script src="./static/static-adapter.js?v=ghpages-v1"></script>
+<script defer src="./static/nvs.js?v=5"></script>
+</head>
+<body class="static-mode">
+<header><a href="./" class="brand">‹ &nbsp;MeshScope</a><b>Novel View Evaluation</b><span class="grow"></span><div class="switch" aria-label="Mesh version"><button id="shared">Shared Results</button><button id="original">Original Auto</button></div></header>
+<main>
+<div class="intro"><div><small>ARCHMVS &nbsp; / &nbsp; HELD-OUT VIEWS</small><h1>Texture &amp; Foreground Coverage</h1><p id="subtitle" role="status">Loading archived NVS evaluations...</p></div><div class="downloads"><a id="summary" href="#">Summary CSV ↓</a><a id="views">Per-View CSV ↓</a></div></div>
+<form id="filters">
+<label>Artifact<select name="case" id="case"><option value="">All Artifacts</option></select></label>
+<label>Camera<select name="pose"><option value="">All</option><option value="colmap">COLMAP</option><option value="vggt">VGGT</option></select></label>
+<label>Backend<select name="method"><option value="">All</option><option value="2dgs">2DGS</option><option value="gsdf">GSDF</option><option value="instant_angelo">Instant-Angelo</option><option value="openmvs">OpenMVS</option></select></label>
+<label>Training Frames<select name="count"><option value="">All</option><option>20</option><option>40</option><option>60</option><option>80</option><option>100</option></select></label>
+<label>Mesh Source<select name="origin"><option value="">All</option><option value="corrected">Revised</option><option value="original">Original Output</option></select></label>
+<label>Status<select name="status" id="status"><option value="">All Statuses</option></select></label>
+<button type="reset">Reset</button><button type="button" id="refresh">Refresh</button>
+</form>
+<section id="detail" hidden></section>
+<section class="chart">
+<div class="chart-controls"><h2>Equal-Weighted Artifact Mean</h2><select id="metric" aria-label="Comparison metric"></select><select id="axis" aria-label="Group by"><option value="method">By Backend</option><option value="pose">By Camera</option><option value="count">By Frame Count</option></select><label><input type="checkbox" checked id="paired"> Paired samples only</label></div>
+<div id="bars"></div>
+<p>Full foreground is scored against the real-photo SAM2 mask, with mesh gaps filled in black and white respectively. PSNR combines both MSE values before converting to dB. All 20 views per experiment are equally weighted. Intersection metrics evaluate only pixels hit by the mesh. Coverage is the fraction of real foreground covered by the rendered mesh.</p>
+</section>
+<section class="results"><div class="tabletitle"><h2>Experiment Results</h2><span id="totals"></span><span class="grow"></span><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Up arrows indicate higher is better; down arrows indicate lower is better. GT columns preserve historical automatic mesh evaluation scores and remain blank when unavailable. In Shared Results view, configurations without revisions fall back to the raw mesh.</p></section>
+</main>
+</body></html>

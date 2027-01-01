@@ -1,5 +1,10 @@
 # MeshScope
 
+**Live Benchmark Observatory (GitHub Pages):** https://archmvs.github.io/ArchMVS-Meshscope/  
+**Novel View Synthesis Evaluation:** https://archmvs.github.io/ArchMVS-Meshscope/nvs.html
+
+This repository hosts both the static read-only GitHub Pages benchmark archive (backed by exported shared evaluation metrics, NVS evaluations, 60-frame feature statistics, and curated interactive 3D GLB models across all 5 artifact categories) and the full Flask MeshScope platform source code.
+
 A browsing and alignment inspection platform for large-scale 3D reconstruction experiments. It automatically discovers:
 
 - `case / pose source / method / source_x / frames_N` directory hierarchies;

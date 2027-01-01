@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071018" />
+    <title>MeshScope · ArchMVS Reconstruction Observatory</title>
+    <link rel="stylesheet" href="./static/styles.css?v=shared-results-v1-users-v1" />
+    <link rel="stylesheet" href="./static/accounts.css?v=shared-results-v1-users-v1" />
+    <link rel="stylesheet" href="./static/mesh-editor.css?v=shared-results-v1" />
+    <link rel="stylesheet" href="./static/feature-dashboard.css?v=features60-v1" />
+    <link rel="stylesheet" href="./static/static-pages.css?v=ghpages-v1" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./static/vendor/three.module.js"
+        }
+      }
+    </script>
+    <script src="./static/static-adapter.js?v=ghpages-v1"></script>
+  </head>
+  <body class="static-mode">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div id="app" class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <div class="eyebrow">ARCHMVS BENCHMARK OBSERVATORY</div>
+            <h1>MeshScope</h1>
+          </div>
+        </div>
+
+        <div class="account-strip"><span id="account-name">ArchMVS Public Archive · Read-Only</span><button id="account-password" type="button">Password</button><button id="account-logout" type="button">Sign Out</button></div>
+        <section class="source-section">
+          <div class="section-label-row">
+            <span class="section-label">Data Source</span>
+            <button id="toggle-source-form" class="icon-button" title="Add data source" aria-label="Add data source">+</button>
+          </div>
+          <select id="source-select" class="select-control" aria-label="Select data source"></select>
+          <form id="source-form" class="source-form hidden">
+            <input id="source-name" placeholder="Display name (optional)" autocomplete="off" />
+            <input id="source-path" placeholder="/data2/.../exp" autocomplete="off" required />
+            <div class="source-form-actions">
+              <button type="button" id="cancel-source" class="button ghost">Cancel</button>
+              <button type="submit" class="button primary">Add &amp; Scan</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.5-4.5m2.5-5A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" /></svg>
+          <input id="case-search" type="search" placeholder="Search cases..." autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </div>
+
+        <div class="case-heading">
+          <span class="section-label">CASES</span>
+          <span id="case-count" class="count-pill">0</span>
+        </div>
+        <nav id="case-list" class="case-list" aria-label="Case list"></nav>
+
+        <div class="sidebar-footer">
+          <div id="scan-state" class="scan-state"><span class="pulse"></span> Loading archive</div>
+          <button id="refresh-index" class="button ghost compact">Rescan</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <div id="breadcrumb" class="breadcrumb">ArchMVS · Evaluation Atlas</div>
+            <div class="title-row">
+              <h2 id="case-title">Evaluation Atlas</h2>
+              <span id="group-status" class="status-badge muted">Loading</span>
+            </div>
+          </div>
+          <div class="view-tabs" role="tablist" aria-label="View modes">
+            <a href="./nvs.html" id="nvs-open" class="button ghost" target="_blank" rel="noopener" style="color:#7fe2d4;white-space:nowrap;text-decoration:none">Novel View Eval ↗</a>
+            <button class="view-tab active" data-mode="eval-dashboard" role="tab" aria-selected="true">Eval Overview</button>
+            <button class="view-tab" data-mode="inspect" role="tab" aria-selected="false">Raw / Post-processed</button>
+            <button class="view-tab" data-mode="compare" role="tab" aria-selected="false">Post-processed / GT</button>
+            <button class="view-tab" data-mode="eval" role="tab" aria-selected="false">Evaluation / Alignment</button>
+            <button class="view-tab" data-mode="alignment-review" role="tab" aria-selected="false">Alignment Review</button>
+            <button class="view-tab" data-mode="mesmesh" role="tab" aria-selected="false">Mesmesh · Scale</button>
+            <button class="view-tab" data-mode="features60" role="tab" aria-selected="false">Artifact Features · 60F</button>
+            <button id="admin-mode-tab" class="view-tab hidden" data-mode="admin" role="tab" aria-selected="false">Admin · Tasks</button>
+          </div>
+        </header>
+
+        <section id="features60-panel" class="features60-panel hidden" aria-label="Artifact Features 60-Frame Statistics"></section>
+        <section id="evaluation-dashboard" class="evaluation-dashboard" aria-label="Evaluation Overview">
+          <article class="eval-hero glass-panel">
+            <div class="eval-hero-copy">
+              <div class="eyebrow">ARCHMVS · EVALUATION ATLAS</div>
+              <h3>From frame count to reconstruction quality, tracked by method</h3>
+              <p>Each curve represents an artifact shape category, with input frame count on the horizontal axis and the evaluation metric on the vertical axis. By default, curves fix the same complete-case cohort and show 95% bootstrap confidence intervals.</p>
+            </div>
+            <label class="shared-toggle"><input id="eval-use-shared" type="checkbox" checked> Include reviewed results</label><button id="refresh-evaluation-dashboard" class="button ghost eval-refresh" type="button">Reload Metrics</button>
+            <dl class="eval-stat-grid">
+              <div><dt>METRICS FILES</dt><dd id="eval-stat-files">—</dd></div>
+              <div><dt>CASES</dt><dd id="eval-stat-cases">—</dd></div>
+              <div><dt>METHODS</dt><dd id="eval-stat-methods">—</dd></div>
+              <div class="warning"><dt>FLAGGED CASES</dt><dd id="eval-stat-outliers">—</dd></div>
+            </dl>
+          </article>
+
+          <section id="static-showcase-strip" class="static-showcase-strip glass-panel" aria-label="Interactive 3D showcase"></section>
+
+          <section class="eval-toolbar glass-panel">
+            <div>
+              <span class="eval-control-label">METHOD COMBINATION</span>
+              <div id="eval-method-tabs" class="eval-method-tabs" role="tablist" aria-label="Evaluation methods"></div>
+            </div>
+            <div>
+              <span class="eval-control-label">ARTIFACT CATEGORY</span>
+              <div id="eval-category-legend" class="eval-category-legend"></div>
+            </div>
+            <div class="eval-cohort-control">
+              <span class="eval-control-label">STATISTICAL COHORT</span>
+              <div id="eval-cohort-tabs" class="eval-cohort-tabs" role="tablist" aria-label="Statistical cohort mode">
+                <button class="eval-cohort-tab active" data-cohort="balanced" role="tab" aria-selected="true">Complete Cases · Recommended</button>
+                <button class="eval-cohort-tab" data-cohort="available" role="tab" aria-selected="false">All Available Cases</button>
+              </div>
+              <p id="eval-cohort-help" class="eval-cohort-help"></p>
+            </div>
+            <div id="eval-cohort-health" class="eval-cohort-health" aria-label="Current method sample coverage"></div>
+          </section>
+
+          <div id="eval-dashboard-status" class="eval-dashboard-status" role="status">Aggregating evaluation metrics...</div>
+          <section id="eval-chart-grid" class="eval-chart-grid" aria-label="Metric line charts"></section>
+
+          <section class="eval-outlier-panel glass-panel">
+            <div class="eval-outlier-heading">
+              <div>
+                <div class="eyebrow">QUALITY CONTROL · EXCLUDED FROM CURVES</div>
+                <h3>Extreme Evaluation Observations</h3>
+                <p>Only the specific case x method x frame observation is quarantined here; other methods and frame counts for the same case remain included. Click an item to inspect its metrics.</p>
+              </div>
+              <span id="eval-outlier-count" class="eval-outlier-count">0</span>
+            </div>
+            <div id="eval-outlier-list" class="eval-outlier-list"></div>
+          </section>
+        </section>
+
+        <section id="admin-task-panel" class="admin-panel hidden" aria-label="Admin task management">
+          <section class="admin-card glass-panel"><div id="admin-user-rows"></div><div id="admin-status"></div></section>
+          <section class="admin-card glass-panel"><div id="admin-assignees"></div><div id="admin-candidate-count"></div><pre id="admin-candidate-preview"></pre><select id="admin-filter-sourceId"></select><select id="admin-filter-case"></select><select id="admin-filter-poseSource"></select><select id="admin-filter-method"></select><select id="admin-filter-sourceGroup"></select><select id="admin-filter-frameCount"></select><button id="admin-assign" type="button"></button><button id="admin-unassign" type="button"></button><form id="admin-create-user"><input id="admin-new-username"><input id="admin-new-name"></form><button id="admin-refresh" type="button"></button></section>
+          <section class="admin-card glass-panel"><select id="admin-detail-user"></select><select id="admin-detail-scope"></select><select id="admin-detail-status"></select><input id="admin-detail-search"><tbody id="admin-detail-rows"></tbody><span id="admin-detail-page"></span><button id="admin-detail-previous" type="button"></button><button id="admin-detail-next" type="button"></button></section>
+        </section>
+
+        <section id="alignment-review" class="alignment-review hidden" aria-label="Alignment review queue">
+          <span id="review-background-evaluation"></span><input id="review-assigned-only" type="checkbox"><span id="review-task-count"></span><span id="review-progress"></span><button id="review-toggle-filters" type="button"></button><div id="review-filters"></div>
+          <select id="review-filter-case"></select><select id="review-filter-poseSource"></select><select id="review-filter-method"></select><select id="review-filter-sourceGroup"></select><select id="review-filter-frameCount"></select><select id="review-filter-status"></select><button id="review-clear-filters" type="button"></button>
+          <button id="review-previous" type="button"></button><strong id="review-position"></strong><button id="review-next" type="button"></button><button id="review-ok" type="button"></button><button id="review-problem" type="button"></button><button id="review-unchecked" type="button"></button><button id="review-open-editor" type="button"></button>
+          <h3 id="review-identity"></h3><input id="review-use-correction" type="checkbox"><button id="review-reset-camera" type="button"></button><div id="viewport-review"><div id="loading-review"><span class="loading-message"></span><div class="progress-track"><i></i></div></div><div id="missing-review"><strong></strong><small></small></div></div><div id="model-stats-review"></div>
+          <span id="review-state"></span><p id="review-updated"></p><p id="review-metrics-status"></p><dl id="review-metrics"></dl><a id="review-main-link"></a><button id="review-retry" type="button"></button><details id="review-raw-details"><pre id="review-raw-json"></pre></details>
+          <section id="review-originals"><p id="review-original-identity"></p><button id="review-original-retry" type="button"></button><div id="review-original-grid"><p id="review-original-label-gt"></p><a id="review-original-download-gt"></a><button id="review-original-reset-gt" type="button"></button><div id="viewport-review-gt"><div id="loading-review-gt"><span class="loading-message"></span><div class="progress-track"><i></i></div></div><div id="missing-review-gt"><strong></strong><small></small></div></div><div id="model-stats-review-gt"></div><p id="review-original-label-seg"></p><input id="review-highlight-fragments" type="checkbox"><span id="review-fragments-status"></span><button id="review-clean-fragments" type="button"></button><a id="review-original-download-seg"></a><button id="review-original-reset-seg" type="button"></button><div id="viewport-review-seg"><div id="loading-review-seg"><span class="loading-message"></span><div class="progress-track"><i></i></div></div><div id="missing-review-seg"><strong></strong><small></small></div></div><div id="model-stats-review-seg"></div></div></section>
+        </section>
+
+        <section id="empty-state" class="empty-state hidden">
+          <div class="empty-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="empty-cube"><i></i><i></i><i></i></div>
+          </div>
+          <div class="eyebrow">READY TO EXPLORE</div>
+          <h3>Select a case from the sidebar</h3>
+          <p>Filter step by step by pose source, reconstruction method, source group, and frame count. Cases marked with a cyan <strong>3D</strong> badge include interactive browser-ready 3D meshes.</p>
+        </section>
+
+        <div id="case-workspace" class="case-workspace hidden">
+          <section id="shared-result-panel" class="shared-result-panel glass-panel" aria-label="Shared review results">
+            <div><span id="shared-result-state" class="review-state">Loading shared results...</span><span id="shared-result-description" class="shared-result-description"></span></div>
+            <label class="shared-toggle"><input id="shared-result-toggle" type="checkbox" checked> Show reviewed results</label>
+          </section>
+          <section class="dimension-bar glass-panel">
+            <label>
+              <span>Pose Source</span>
+              <select id="pose-filter" class="select-control"></select>
+            </label>
+            <label>
+              <span>Method</span>
+              <select id="method-filter" class="select-control"></select>
+            </label>
+            <label>
+              <span>SOURCE</span>
+              <select id="group-filter" class="select-control"></select>
+            </label>
+            <div class="frames-block">
+              <span>FRAME GROUP</span>
+              <div id="frame-chips" class="frame-chips"></div>
+            </div>
+          </section>
+
+          <section id="evaluation-panel" class="evaluation-panel glass-panel hidden" aria-label="Evaluation metrics">
+            <div class="evaluation-heading">
+              <div>
+                <div class="eyebrow">EVALUATION</div>
+                <h3>Evaluation Metrics &amp; Alignment</h3>
+              </div>
+              <div class="evaluation-actions">
+                <label class="evaluation-overlay"><input id="evaluation-overlay" type="checkbox" /> Prediction + GT Overlay</label>
+                <a id="evaluation-metrics-download" class="button ghost evaluation-json-download hidden" download="metrics.json">Download metrics.json</a>
+                <button id="refresh-evaluation" class="button ghost" type="button">Refresh Evaluation</button>
+              </div>
+            </div>
+            <p id="evaluation-status" class="evaluation-status" role="status">Loading evaluation metrics...</p>
+            <div class="evaluation-legend"><span class="prediction-legend">● Aligned Prediction (Red)</span><span class="ground-truth-legend">● Aligned GT (Green)</span><span>Native aligned metrics from ArchMVS benchmark database</span></div>
+            <div id="evaluation-metrics" class="evaluation-metrics"></div>
+            <details id="evaluation-raw-details" class="evaluation-raw-details hidden"><summary>Full Metrics &amp; Alignment Parameters</summary><pre id="evaluation-raw-json"></pre></details>
+          </section>
+
+          <section id="mesmesh-panel" class="mm-panel glass-panel hidden" aria-label="Mesmesh scale calibration">
+            <strong id="mm-scale-value"></strong><span id="mm-scale-state"></span><div id="mm-quality"></div><select id="mm-raw"></select><input id="mm-square" value="1"><select id="mm-unit"><option value="cm">cm</option></select><button id="mm-calibrate" type="button"></button><progress id="mm-progress" max="100" value="0"></progress><p id="mm-status"></p><input id="mm-views" value="24"><input id="mm-width" value="2200"><input id="mm-grid-cols"><input id="mm-grid-rows"><span id="mm-record-count">0</span><p id="mm-pick-help"></p><button id="mm-finish" type="button"></button><button id="mm-cancel" type="button"></button><button id="mm-undo" type="button"></button><div id="mm-records"></div><select id="mm-target"><option value="b">b</option></select><button id="mm-bounds" type="button"></button><button id="mm-export-mesh" type="button"></button><button id="mm-json" type="button"></button><button id="mm-csv" type="button"></button><div id="mm-evidence"></div>
+          </section>
+          <div id="mm-livebar" class="mm-livebar glass-panel hidden"><select id="mm-live-tool"><option value="orbit">Orbit</option></select><span id="mm-live-value"></span><button id="mm-camera-view" type="button"></button><button id="mm-live-finish" type="button"></button><button id="mm-live-cancel" type="button"></button></div>
+
+          <section class="content-grid">
+            <div class="viewer-column">
+              <article id="viewer-card-a" class="viewer-card glass-panel">
+                <div class="viewer-head">
+                  <div>
+                    <div id="viewer-kicker-a" class="viewer-kicker">RECONSTRUCTION</div>
+                    <h3 id="viewer-title-a">Raw Mesh</h3>
+                  </div>
+                  <div class="viewer-actions">
+                    <button class="tool-button active" data-viewer="a" data-action="poses" title="Camera poses">
+                      <svg viewBox="0 0 24 24"><path d="M4 8h11v9H4zM15 11l5-3v9l-5-3z" /></svg><span>Poses</span>
+                    </button>
+                    <button class="tool-button" data-viewer="a" data-action="wireframe" title="Wireframe">
+                      <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm9 5v8l-9 5-9-5V8m9 5v8" /></svg><span>Wireframe</span>
+                    </button>
+                    <button class="tool-button icon-only" data-viewer="a" data-action="reset" title="Reset view">
+                      <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5.1 15A8 8 0 0 0 18 18m.9-9A8 8 0 0 0 6 6" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="asset-row">
+                  <select id="asset-select-a" class="asset-select" aria-label="Left mesh"></select>
+                  <div id="asset-badges-a" class="asset-badges"></div>
+                  <a id="asset-download-a" class="tool-button mesh-download-button" aria-disabled="true" tabindex="-1" download><span>Download</span></a>
+                </div>
+                <div id="viewport-a" class="viewport">
+                  <div class="viewport-grid"></div>
+                  <div id="loading-a" class="loading-layer hidden">
+                    <div class="loader-ring"></div>
+                    <strong>Loading 3D model</strong>
+                    <span class="loading-message">Fetching GLB</span>
+                    <div class="progress-track"><i></i></div>
+                  </div>
+                  <div id="missing-a" class="missing-layer hidden">
+                    <span class="missing-glyph">◇</span><strong>No mesh available</strong><small></small>
+                  </div>
+                  <div class="viewport-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+                </div>
+                <div id="model-stats-a" class="model-stats"><span>Not loaded</span></div>
+              </article>
+            </div>
+
+            <div class="link-column">
+              <div class="link-line"></div>
+              <button id="sync-cameras" class="sync-button active" title="Sync cameras between both views">
+                <svg viewBox="0 0 24 24"><path d="M9 7H6a4 4 0 0 0 0 8h3m6-8h3a4 4 0 0 1 0 8h-3m-7-3h8" /></svg>
+              </button>
+            </div>
+
+            <div class="viewer-column">
+              <article id="viewer-card-b" class="viewer-card glass-panel">
+                <div class="viewer-head">
+                  <div>
+                    <div id="viewer-kicker-b" class="viewer-kicker accent">POSTPROCESS</div>
+                    <h3 id="viewer-title-b">Post-processed Mesh</h3>
+                  </div>
+                  <div class="viewer-actions">
+                    <button class="tool-button active" data-viewer="b" data-action="poses" title="Camera poses">
+                      <svg viewBox="0 0 24 24"><path d="M4 8h11v9H4zM15 11l5-3v9l-5-3z" /></svg><span>Poses</span>
+                    </button>
+                    <button class="tool-button" data-viewer="b" data-action="wireframe" title="Wireframe">
+                      <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm9 5v8l-9 5-9-5V8m9 5v8" /></svg><span>Wireframe</span>
+                    </button>
+                    <button class="tool-button icon-only" data-viewer="b" data-action="reset" title="Reset view">
+                      <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5.1 15A8 8 0 0 0 18 18m.9-9A8 8 0 0 0 6 6" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="asset-row">
+                  <select id="asset-select-b" class="asset-select" aria-label="Right mesh"></select>
+                  <div id="asset-badges-b" class="asset-badges"></div>
+                  <a id="asset-download-b" class="tool-button mesh-download-button" aria-disabled="true" tabindex="-1" download><span>Download</span></a>
+                </div>
+                <div id="viewport-b" class="viewport">
+                  <div class="viewport-grid"></div>
+                  <div id="loading-b" class="loading-layer hidden">
+                    <div class="loader-ring"></div>
+                    <strong>Loading 3D model</strong>
+                    <span class="loading-message">Fetching GLB</span>
+                    <div class="progress-track"><i></i></div>
+                  </div>
+                  <div id="missing-b" class="missing-layer hidden">
+                    <span class="missing-glyph">◇</span><strong>No mesh available</strong><small></small>
+                  </div>
+                  <div class="viewport-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+                </div>
+                <div id="model-stats-b" class="model-stats"><span>Not loaded</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="detail-strip glass-panel">
+            <div class="thumb-wrap">
+              <img id="frame-thumb" alt="Input frame preview" />
+              <div id="thumb-empty" class="thumb-empty">No preview</div>
+            </div>
+            <div class="detail-primary">
+              <div class="eyebrow">ACTIVE FRAME GROUP</div>
+              <h3 id="detail-title">—</h3>
+              <p id="detail-path">—</p>
+            </div>
+            <dl class="detail-metrics">
+              <div><dt>IMAGES</dt><dd id="metric-images">—</dd></div>
+              <div><dt>MESHES</dt><dd id="metric-meshes">—</dd></div>
+              <div><dt>CAMERAS</dt><dd id="metric-cameras">—</dd></div>
+              <div><dt>ARCHIVE</dt><dd id="metric-cache">Static</dd></div>
+            </dl>
+          </section>
+          <details class="mesh-downloads glass-panel">
+            <summary>Mesh Downloads <span id="mesh-download-count" class="count-pill">0</span></summary>
+            <div id="mesh-download-list" class="mesh-download-list"></div>
+          </details>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+    <dialog id="admin-credentials" class="admin-credential"><pre id="admin-credential-text"></pre><button id="admin-credential-close" type="button"></button></dialog>
+    <dialog id="mesh-editor-dialog" class="mesh-editor-dialog">
+      <span id="editor-dirty"></span><p id="editor-identity"></p><button id="editor-discard-close" type="button"></button><button id="editor-close" type="button"></button>
+      <button data-editor-mode="browse" type="button"></button><button data-editor-mode="translate" type="button"></button><button data-editor-mode="rotate" type="button"></button><button data-editor-mode="scale" type="button"></button><button data-editor-mode="box" type="button"></button>
+      <button id="editor-undo" type="button"></button><button id="editor-redo" type="button"></button><button id="editor-fit" type="button"></button>
+      <div id="viewport-editor"><div id="editor-selection-box"></div><div id="loading-editor"><span class="loading-message"></span><div class="progress-track"><i></i></div></div><div id="missing-editor"><strong></strong><small></small></div></div>
+      <div id="model-stats-editor"></div><div id="editor-face-count"></div>
+      <input id="editor-tx" value="0"><input id="editor-ty" value="0"><input id="editor-tz" value="0"><input id="editor-rx" value="0"><input id="editor-ry" value="0"><input id="editor-rz" value="0"><input id="editor-scale" value="1"><button id="editor-apply-numbers" type="button"></button>
+      <input id="editor-show-gt" type="checkbox"><input id="editor-opacity" type="range" value="0.6"><input id="editor-highlight-fragments" type="checkbox"><p id="editor-fragments-status"></p><p id="editor-fragments-help"></p><button id="editor-delete-fragments" type="button"></button><p id="editor-selection-count"></p><button id="editor-delete" type="button"></button><button id="editor-clear-selection" type="button"></button>
+      <output id="editor-alignment-strength-value">0.50</output><input id="editor-alignment-strength" type="range" value="0.5"><p id="editor-alignment-strength-help"></p><button id="editor-auto-align" type="button"></button><button id="editor-alignment-cancel" type="button"></button><div id="editor-alignment-preview"><select id="editor-alignment-candidate"></select><button id="editor-alignment-apply" type="button"></button><button id="editor-alignment-discard" type="button"></button></div>
+      <button id="editor-refine" type="button"></button><button id="editor-reset" type="button"></button><p id="editor-background-evaluation"></p><p id="editor-metrics"></p><button id="editor-evaluate" type="button"></button><a id="editor-evaluation-download"></a><a id="editor-original-download"></a><div id="editor-status"></div><a id="editor-download"></a><button id="editor-save" type="button"></button><button id="editor-save-next" type="button"></button>
+    </dialog>
+    <script type="module" src="./static/app.js?v=ghpages-v1"></script>
+  </body>
+</html>

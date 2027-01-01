@@ -27,7 +27,7 @@ export class FeatureDashboard {
         <div id="f60-totals" class="f60-totals"></div>
       </article>
       <section class="glass-panel f60-category-panel">
-        <div class="f60-section-heading"><h3>Category Means · Equal Weight per Artifact</h3><div class="f60-links"><a href="/api/features60/download/categories" download>Download Category CSV</a><a href="/api/features60/download/cases" download>Download All Cases CSV</a></div></div>
+        <div class="f60-section-heading"><h3>Category Means · Equal Weight per Artifact</h3><div class="f60-links"><a href="${window.__MESHSCOPE_STATIC__ ? "./data/features60/category_summary.csv" : "/api/features60/download/categories"}" download>Download Category CSV</a><a href="${window.__MESHSCOPE_STATIC__ ? "./data/features60/all_cases.csv" : "/api/features60/download/cases"}" download>Download All Cases CSV</a></div></div>
         <p id="f60-cohort-help" class="f60-help">Only includes cases with all 60 frames complete and auto-check passed; needs-review, failed, and incomplete items are counted separately. Auto-check is not equivalent to manual ground truth.</p>
         <div class="f60-chart-controls"><label>Metric <select id="f60-metric" class="select-control">${FEATURE_METRICS.map(([id,label])=>`<option value="${id}">${label}</option>`).join("")}</select></label><label><input id="f60-include-review" type="checkbox">Include 60-frame segmented cases pending review</label><span><i class="f60-swatch all"></i>Full Image (incl. background) <i class="f60-swatch object"></i>Inside Artifact Mask</span></div>
         <div id="f60-chart" class="f60-category-chart" aria-label="Mean features by category"></div>
@@ -41,7 +41,9 @@ export class FeatureDashboard {
     this.host.querySelector("#f60-include-review").onchange=e=>{this.includeReview=e.target.checked;this.renderCategories();};
     this.host.querySelector("#f60-category").onchange=e=>{this.category=e.target.value;this.renderCategories();this.renderCases();};
     this.host.querySelector("#f60-search").oninput=e=>{this.search=e.target.value;this.renderCases();};
-    this.timer=window.setInterval(()=>{if(this.active&&!document.hidden)this.refresh();},15000);
+    if (!window.__MESHSCOPE_STATIC__) {
+      this.timer=window.setInterval(()=>{if(this.active&&!document.hidden)this.refresh();},15000);
+    }
   }
 
   setActive(active) {

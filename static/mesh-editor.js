@@ -1,9 +1,9 @@
 import * as THREE from "three";
-import { TransformControls } from "/static/vendor/TransformControls.js";
-import { FragmentHighlight } from "/static/mesh-fragments.js?v=fragments-v2";
-import { rectanglePlanes,insidePlanes,keptFaces,fragmentMask,withFragmentCut } from "/static/mesh-editor-math.js?v=fragments-v2";
+import { TransformControls } from "./vendor/TransformControls.js";
+import { FragmentHighlight } from "./mesh-fragments.js?v=fragments-v2";
+import { rectanglePlanes,insidePlanes,keptFaces,fragmentMask,withFragmentCut } from "./mesh-editor-math.js?v=fragments-v2";
 
-import { backgroundEvaluationStatus } from "/static/evaluation-status.js?v=background-eval-v1";
+import { backgroundEvaluationStatus } from "./evaluation-status.js?v=background-eval-v1";
 
 const $ = (selector) => document.querySelector(selector);
 const matrixRows = (matrix) => Array.from({length:4},(_,r) => Array.from({length:4},(_,c) => matrix.elements[c*4+r]));

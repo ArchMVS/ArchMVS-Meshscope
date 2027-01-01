@@ -1,6 +1,6 @@
-import {backgroundEvaluationStatus} from "/static/evaluation-status.js?v=background-eval-v1";
-import { MeshEditor,correctionAsset } from "/static/mesh-editor.js?v=fragments-v2";
-import { FragmentHighlight } from "/static/mesh-fragments.js?v=fragments-v2";
+import {backgroundEvaluationStatus} from "./evaluation-status.js?v=background-eval-v1";
+import { MeshEditor,correctionAsset } from "./mesh-editor.js?v=fragments-v2";
+import { FragmentHighlight } from "./mesh-fragments.js?v=fragments-v2";
 const $ = (selector) => document.querySelector(selector);
 const STATUS = { unchecked: "Unchecked", ok: "OK", problem: "Issue", manual: "Manual Correction" };
 const FIELDS = ["case", "poseSource", "method", "sourceGroup", "frameCount"];
