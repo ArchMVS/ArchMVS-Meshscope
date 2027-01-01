@@ -158,6 +158,15 @@
     if (path === "/api/index") {
       const idx = await ensureIndexMap();
       const cloned = structuredClone(idx);
+      const countsBySource = new Map();
+      for (const g of cloned.groups || []) {
+        if (!countsBySource.has(g.sourceId)) countsBySource.set(g.sourceId, new Set());
+        countsBySource.get(g.sourceId).add(g.case);
+      }
+      for (const s of cloned.sources || []) {
+        const n = countsBySource.get(s.id)?.size || 0;
+        s.path = `${n} artifacts`;
+      }
       let readyCount = 0;
       let totalCount = 0;
       for (const g of cloned.groups || []) {
@@ -177,7 +186,10 @@
 
     if (path === "/api/evaluation/summary") {
       const scope = params.get("results") === "original" ? "original" : "shared";
-      const data = await loadJson(`./data/eval-summary-${scope}.json`);
+      const data = structuredClone(await loadJson(`./data/eval-summary-${scope}.json`));
+      if (Array.isArray(data.categories)) {
+        data.categories = data.categories.filter((c) => Number(c.caseCount || 0) > 0);
+      }
       return jsonResponse(data);
     }
 
@@ -360,7 +372,7 @@
     if (!host || !modelsManifest?.featuredCases?.length) return;
     const cards = modelsManifest.featuredCases
       .map((item) => {
-        const thumb = `./data/thumbs/${encodeURIComponent(item.case)}.jpg`;
+        const thumb = `./data/features60/thumbs/${encodeURIComponent(item.case)}.webp`;
         return `<button type="button" class="showcase-card" data-case="${item.case}" data-fc="${item.frameCount}" data-pose="${item.poseSource}">
           <img src="${thumb}" alt="${item.case}" loading="lazy" onerror="this.style.display='none'" />
           <div class="showcase-meta">
