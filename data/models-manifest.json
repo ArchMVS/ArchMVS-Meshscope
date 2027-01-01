@@ -316,7 +316,13 @@
     "asset_bb51cbf6abbf700c98": "./data/models/asset_bb51cbf6abbf700c98.glb",
     "asset_0e6184684c5320d3db": "./data/models/asset_0e6184684c5320d3db.glb",
     "asset_56f04cc57f0e353880": "./data/models/asset_56f04cc57f0e353880.glb",
-    "asset_0034979b12d2e76fd2": "./data/models/asset_0034979b12d2e76fd2.glb"
+    "asset_0034979b12d2e76fd2": "./data/models/asset_0034979b12d2e76fd2.glb",
+    "asset_2fa5b9690a33d04d09": "./data/models/asset_2fa5b9690a33d04d09.glb",
+    "mesmesh_preview:asset_2fa5b9690a33d04d09": "./data/models/mesmesh_asset_2fa5b9690a33d04d09.glb",
+    "asset_61bbb1f7c9b6872e6c": "./data/models/asset_61bbb1f7c9b6872e6c.glb",
+    "asset_092b750054a461b686": "./data/models/asset_092b750054a461b686.glb",
+    "asset_1e72e67c17d7e42d24": "./data/models/asset_1e72e67c17d7e42d24.glb",
+    "asset_584121b0f533b55ec4": "./data/models/asset_584121b0f533b55ec4.glb"
   },
   "corrections": {
     "a8c1f32a074548f1b581ea3fb361c781": "./data/models/corr_a8c1f32a074548f1b581ea3fb361c781.glb",
@@ -335,6 +341,19 @@
     "2af5365c89b740979de904f93b8a785f": "./data/models/corr_2af5365c89b740979de904f93b8a785f.glb"
   },
   "featuredCases": [
+    {
+      "case": "H149-3",
+      "category": "Ding",
+      "frameCount": 100,
+      "poseSource": "colmap",
+      "method": "2dgs",
+      "methods": [
+        "2dgs"
+      ],
+      "hasGt": true,
+      "hasMesmesh": true,
+      "groupId": "grp_aa157d12d65ba6997a"
+    },
     {
       "case": "H466-1",
       "category": "Ding",
@@ -426,5 +445,8 @@
       ],
       "hasGt": true
     }
-  ]
+  ],
+  "mesmeshGroups": {
+    "grp_aa157d12d65ba6997a": "./data/mesmesh/grp_aa157d12d65ba6997a.json"
+  }
 }

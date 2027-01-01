@@ -38,6 +38,7 @@
     thumbsManifest = thumbs;
     window.__meshscopeFeaturedSet = new Set((models.featuredCases || []).map((c) => c.case));
     window.__meshscopeFeaturedCases = models.featuredCases || [];
+    window.__meshscopeFeaturedMap = new Map((models.featuredCases || []).map((c) => [c.case, c]));
     renderShowcaseStrip();
   });
 
@@ -208,7 +209,65 @@
 
     m = path.match(/^\/api\/groups\/([^/]+)\/poses$/);
     if (m) {
-      return jsonResponse({ groupId: decodeURIComponent(m[1]), count: 0, poses: [] });
+      const gid = decodeURIComponent(m[1]);
+      const mmUrl = modelsManifest?.mesmeshGroups?.[gid];
+      if (mmUrl) {
+        const bundle = await loadJson(mmUrl);
+        if (bundle.poses) return jsonResponse(bundle.poses);
+      }
+      return jsonResponse({ groupId: gid, count: 0, poses: [] });
+    }
+
+    m = path.match(/^\/api\/groups\/([^/]+)\/mesmesh\/(state|preview|dimensions|measurements)$/);
+    if (m) {
+      const gid = decodeURIComponent(m[1]);
+      const action = m[2];
+      const mmUrl = modelsManifest?.mesmeshGroups?.[gid];
+      let reqBody = {};
+      if (init?.body && typeof init.body === "string") {
+        try { reqBody = JSON.parse(init.body); } catch {}
+      }
+      if (action === "measurements") {
+        if ((init?.method || "GET").toUpperCase() === "PUT") return jsonResponse({ saved: true });
+        if (mmUrl) {
+          const bundle = await loadJson(mmUrl);
+          return jsonResponse(bundle.measurements || { measurements: [] });
+        }
+        return jsonResponse({ measurements: [] });
+      }
+      if (action === "state") {
+        if (mmUrl) {
+          const bundle = await loadJson(mmUrl);
+          return jsonResponse(bundle.state || { job: null, result: null });
+        }
+        return jsonResponse({ job: null, result: null });
+      }
+      if (action === "preview") {
+        const aid = reqBody.assetId || reqBody.rawAssetId;
+        const modelUrl =
+          modelsManifest?.assets?.[`mesmesh_preview:${aid}`] ||
+          modelsManifest?.assets?.[aid];
+        if (modelUrl) {
+          return jsonResponse({
+            status: "ready",
+            progress: 100,
+            modelUrl,
+            metadata: { key: `mm_${aid}`, staticShowcase: true },
+          });
+        }
+        return jsonResponse(
+          { error: "Mesmesh preview model is not bundled for this experiment. Select H149-3 (COLMAP · 2DGS · 100F) for interactive scale measurement." },
+          404
+        );
+      }
+      if (action === "dimensions") {
+        const aid = reqBody.assetId;
+        if (mmUrl) {
+          const bundle = await loadJson(mmUrl);
+          if (bundle.dimensions?.[aid]) return jsonResponse(bundle.dimensions[aid]);
+        }
+        return jsonResponse({ error: "Dimensions not precomputed" }, 404);
+      }
     }
 
     m = path.match(/^\/api\/assets\/([^/]+)\/prepare$/);
@@ -373,12 +432,12 @@
     const cards = modelsManifest.featuredCases
       .map((item) => {
         const thumb = `./data/features60/thumbs/${encodeURIComponent(item.case)}.webp`;
-        return `<button type="button" class="showcase-card" data-case="${item.case}" data-fc="${item.frameCount}" data-pose="${item.poseSource}">
+        return `<button type="button" class="showcase-card" data-case="${item.case}" data-fc="${item.frameCount}" data-pose="${item.poseSource}" data-method="${item.method || item.methods?.[0] || "2dgs"}" data-mode="${item.hasMesmesh ? "mesmesh" : "compare"}">
           <img src="${thumb}" alt="${item.case}" loading="lazy" onerror="this.style.display='none'" />
           <div class="showcase-meta">
-            <span class="showcase-cat">${item.category}</span>
+            <span class="showcase-cat">${item.category}${item.hasMesmesh ? " · SCALE" : ""}</span>
             <strong>${item.case}</strong>
-            <small>${item.frameCount}F · GT + ${item.methods.length} methods</small>
+            <small>${item.frameCount}F · ${item.hasMesmesh ? "Raw vs ArchMVS + Scale" : `GT + ${item.methods.length} methods`}</small>
           </div>
         </button>`;
       })
@@ -387,8 +446,8 @@
       <div class="showcase-head">
         <div>
           <div class="eyebrow">INTERACTIVE 3D SHOWCASE · 5 ARTIFACT CATEGORIES</div>
-          <h3>Inspect Reconstructed Meshes vs. Ground Truth in Browser</h3>
-          <p>Click any featured artifact below to orbit and compare GT against 2DGS, GSDF, Instant-Angelo, and OpenMVS directly in Three.js. All 54 benchmark cases have full evaluation metrics in the charts and sidebar.</p>
+          <h3>Inspect Reconstructed Meshes vs. Ground Truth &amp; Metric Scale in Browser</h3>
+          <p>Click any featured artifact below to orbit and compare meshes directly in Three.js. <strong>H149-3 (100F)</strong> includes full metric scale calibration (15.31 cm/unit) and interactive surface measurement. All 54 benchmark cases have full evaluation metrics in the charts and sidebar.</p>
         </div>
       </div>
       <div class="showcase-grid">${cards}</div>
@@ -397,11 +456,11 @@
       btn.addEventListener("click", () => {
         const prefer = {
           poseSource: btn.dataset.pose || "colmap",
-          method: "2dgs",
+          method: btn.dataset.method || "2dgs",
           frameCount: Number(btn.dataset.fc) || 60,
         };
         if (window.__meshscopeSelectShowcase) {
-          window.__meshscopeSelectShowcase(btn.dataset.case, prefer, "compare");
+          window.__meshscopeSelectShowcase(btn.dataset.case, prefer, btn.dataset.mode || "compare");
         }
       });
     });

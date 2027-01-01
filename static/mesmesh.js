@@ -228,8 +228,18 @@ export class MesmeshTools {
     const rect = viewer.renderer.domElement.getBoundingClientRect();
     const mouse = new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
     this.raycaster.setFromCamera(mouse, viewer.camera);
-    if (!this.raycaster.intersectObject(viewer.model, true).length) return;
+    const hits = this.raycaster.intersectObject(viewer.model, true);
+    if (!hits.length) return;
     const token = ++this.pickToken, groupId = this.group.id, asset = viewer.asset;
+    if (window.__MESHSCOPE_STATIC__) {
+      $("#mm-target").value = viewer.id;
+      this.pendingAsset = asset.id;
+      this.pendingAssetName = `${asset.kind === "post" ? "Segmented" : "Raw"} · ${asset.name}`;
+      this.points.push(hits[0].point.toArray());
+      if ((this.tool === "distance" && this.points.length === 2) || (this.tool === "angle" && this.points.length === 3)) this.finish();
+      else this.render();
+      return;
+    }
     const origin = this.raycaster.ray.origin.toArray(), direction = this.raycaster.ray.direction.toArray();
     this.pendingPick = true;
     $("#mm-target").value = viewer.id;
@@ -260,7 +270,17 @@ export class MesmeshTools {
     const groupId = this.group.id, generation = this.generation, asset = viewer.asset;
     $("#mm-bounds").disabled = true;
     try {
-      const result = await this.post("dimensions", { assetId: asset.id });
+      let result;
+      try {
+        result = await this.post("dimensions", { assetId: asset.id });
+      } catch (err) {
+        if (window.__MESHSCOPE_STATIC__ && viewer.model) {
+          const box = new THREE.Box3().setFromObject(viewer.model);
+          result = { bounds: [box.min.toArray(), box.max.toArray()] };
+        } else {
+          throw err;
+        }
+      }
       if (groupId !== this.group?.id || generation !== this.generation) return;
       this.records.push({ id: newId(), type: "bounds", bounds: result.bounds, assetId: asset.id,
         assetName: `${asset.kind === "post" ? "Segmented" : "Raw"} · ${asset.name}`, createdAt: new Date().toISOString(), precision: "source-vertices" });
@@ -290,6 +310,7 @@ export class MesmeshTools {
   }
 
   async save() {
+    if (window.__MESHSCOPE_STATIC__) return;
     const groupId = this.group.id;
     const payload = { version: 1, coordinateSystem: "original-mesh", groupId, measurements: this.records,
       calibration: this.result ? { id: this.result.id, cmPerUnit: this.result.cmPerUnit, signature: this.result.signature } : null };
@@ -322,7 +343,9 @@ export class MesmeshTools {
     $("#mm-records").innerHTML = this.records.length ? this.records.map((r, i) => `<div class="mm-record"><span class="mm-record-number">${String(i + 1).padStart(2, "0")}</span><div><strong>${esc(names[r.type])}</strong><small>${esc(r.assetName)}</small></div><b>${esc(this.text(r))}</b><button type="button" class="icon-button" data-remove-measurement="${esc(r.id)}" title="Delete measurement" aria-label="Delete measurement ${i + 1}">×</button></div>`).join("") : '<p class="mm-empty">No measurements yet. Pick points on either the raw or segmented mesh; measurements are saved automatically.</p>';
     const evidence = $("#mm-evidence");
     if (this.result && evidence.dataset.resultId !== this.result.id) {
-      const base = `/api/mesmesh/evidence/${this.result.signature}/${this.result.id}/`;
+      const base = window.__MESHSCOPE_STATIC__
+        ? `./data/mesmesh/evidence/${this.result.id}_`
+        : `/api/mesmesh/evidence/${this.result.signature}/${this.result.id}/`;
       const accepted = this.result.views.filter((v) => v.boards.length);
       evidence.innerHTML = `<div class="mm-evidence-top"><p>${esc(this.result.uncertaintyNote)}</p><a class="button ghost compact" href="${base}calibration.json" download="calibration.json">Download Calibration Report</a></div><div class="mm-evidence-grid">${accepted.map((view) => `<a href="${base}${view.image}" target="_blank" rel="noopener"><img loading="lazy" src="${base}${view.image}" alt="Checkerboard corner detection for view ${esc(view.name)}" /><span>${esc(view.name)} · ${view.boards.reduce((n, b) => n + b.validCorners, 0)} corners</span></a>`).join("")}</div>`;
       evidence.dataset.resultId = this.result.id;

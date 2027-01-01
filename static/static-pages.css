@@ -6,12 +6,14 @@ body.static-mode #source-form,
 body.static-mode #refresh-index,
 body.static-mode #admin-mode-tab,
 body.static-mode .view-tab[data-mode="alignment-review"],
-body.static-mode .view-tab[data-mode="mesmesh"],
 body.static-mode #refresh-evaluation-dashboard,
 body.static-mode #refresh-evaluation,
 body.static-mode #f60-refresh,
 body.static-mode .mesh-download-button,
 body.static-mode .mesh-downloads,
+body.static-mode #mm-calibrate,
+body.static-mode #mm-export-mesh,
+body.static-mode .mm-advanced,
 body.static-mode #views {
   display: none !important;
 }

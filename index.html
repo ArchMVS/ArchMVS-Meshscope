@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./static/accounts.css?v=shared-results-v1-users-v1" />
     <link rel="stylesheet" href="./static/mesh-editor.css?v=shared-results-v1" />
     <link rel="stylesheet" href="./static/feature-dashboard.css?v=features60-v1" />
-    <link rel="stylesheet" href="./static/static-pages.css?v=ghpages-v2" />
+    <link rel="stylesheet" href="./static/static-pages.css?v=ghpages-v3" />
     <script type="importmap">
       {
         "imports": {
@@ -17,7 +17,7 @@
         }
       }
     </script>
-    <script src="./static/static-adapter.js?v=ghpages-v2"></script>
+    <script src="./static/static-adapter.js?v=ghpages-v3"></script>
   </head>
   <body class="static-mode">
     <div class="ambient ambient-a"></div>
@@ -79,20 +79,20 @@
             </div>
           </div>
           <div class="view-tabs" role="tablist" aria-label="View modes">
-            <a href="./nvs.html" id="nvs-open" class="button ghost" target="_blank" rel="noopener" style="color:#7fe2d4;white-space:nowrap;text-decoration:none">Novel View Eval ↗</a>
-            <button class="view-tab active" data-mode="eval-dashboard" role="tab" aria-selected="true">Eval Overview</button>
-            <button class="view-tab" data-mode="inspect" role="tab" aria-selected="false">Raw / Post-processed</button>
-            <button class="view-tab" data-mode="compare" role="tab" aria-selected="false">Post-processed / GT</button>
+            <button class="view-tab active" data-mode="mesmesh" role="tab" aria-selected="true">Mesmesh · Scale</button>
+            <button class="view-tab" data-mode="inspect" role="tab" aria-selected="false">Raw / ArchMVS Compare</button>
+            <button class="view-tab" data-mode="compare" role="tab" aria-selected="false">ArchMVS / GT</button>
             <button class="view-tab" data-mode="eval" role="tab" aria-selected="false">Evaluation / Alignment</button>
-            <button class="view-tab" data-mode="alignment-review" role="tab" aria-selected="false">Alignment Review</button>
-            <button class="view-tab" data-mode="mesmesh" role="tab" aria-selected="false">Mesmesh · Scale</button>
+            <button class="view-tab" data-mode="eval-dashboard" role="tab" aria-selected="false">Eval Overview</button>
             <button class="view-tab" data-mode="features60" role="tab" aria-selected="false">Artifact Features · 60F</button>
+            <a href="./nvs.html" id="nvs-open" class="button ghost" target="_blank" rel="noopener" style="color:#7fe2d4;white-space:nowrap;text-decoration:none">Novel View Eval ↗</a>
+            <button class="view-tab" data-mode="alignment-review" role="tab" aria-selected="false">Alignment Review</button>
             <button id="admin-mode-tab" class="view-tab hidden" data-mode="admin" role="tab" aria-selected="false">Admin · Tasks</button>
           </div>
         </header>
 
         <section id="features60-panel" class="features60-panel hidden" aria-label="Artifact Features 60-Frame Statistics"></section>
-        <section id="evaluation-dashboard" class="evaluation-dashboard" aria-label="Evaluation Overview">
+        <section id="evaluation-dashboard" class="evaluation-dashboard hidden" aria-label="Evaluation Overview">
           <article class="eval-hero glass-panel">
             <div class="eval-hero-copy">
               <div class="eyebrow">ARCHMVS · EVALUATION ATLAS</div>
@@ -214,10 +214,35 @@
             <details id="evaluation-raw-details" class="evaluation-raw-details hidden"><summary>Full Metrics &amp; Alignment Parameters</summary><pre id="evaluation-raw-json"></pre></details>
           </section>
 
-          <section id="mesmesh-panel" class="mm-panel glass-panel hidden" aria-label="Mesmesh scale calibration">
-            <strong id="mm-scale-value"></strong><span id="mm-scale-state"></span><div id="mm-quality"></div><select id="mm-raw"></select><input id="mm-square" value="1"><select id="mm-unit"><option value="cm">cm</option></select><button id="mm-calibrate" type="button"></button><progress id="mm-progress" max="100" value="0"></progress><p id="mm-status"></p><input id="mm-views" value="24"><input id="mm-width" value="2200"><input id="mm-grid-cols"><input id="mm-grid-rows"><span id="mm-record-count">0</span><p id="mm-pick-help"></p><button id="mm-finish" type="button"></button><button id="mm-cancel" type="button"></button><button id="mm-undo" type="button"></button><div id="mm-records"></div><select id="mm-target"><option value="b">b</option></select><button id="mm-bounds" type="button"></button><button id="mm-export-mesh" type="button"></button><button id="mm-json" type="button"></button><button id="mm-csv" type="button"></button><div id="mm-evidence"></div>
+          <section id="mesmesh-panel" class="mm-panel glass-panel hidden" aria-label="Mesmesh scale calibration and artifact measurement">
+            <div class="mm-calibration">
+              <div class="eyebrow">MESMESH · METRIC CALIBRATION</div>
+              <h3>From checkerboard squares to real-world scale</h3>
+              <p class="mm-intro">Metric scale recovered from the raw 2DGS mesh and COLMAP cameras; both the Raw Reconstruction Mesh (left) and ArchMVS Post-processed Mesh (right) share the same calibrated scale. Switch tabs above for clean Raw vs. ArchMVS or ArchMVS vs. GT comparison.</p>
+              <div class="mm-scale"><strong id="mm-scale-value">—</strong><span id="mm-scale-state">Uncalibrated · Model units</span></div>
+              <div id="mm-quality" class="mm-quality">Default square size: 1 x 1 cm</div>
+              <label class="mm-field">Raw mesh for calibration<select id="mm-raw" class="select-control" aria-label="Raw mesh for calibration"></select></label>
+              <div class="mm-input-row"><label class="mm-field">Square side (cm)<input id="mm-square" type="number" min="0.01" max="100" step="0.01" value="1" readonly /></label><label class="mm-field">Measurement unit<select id="mm-unit" class="select-control"><option value="cm">cm · Centimeters</option><option value="mm">mm · Millimeters</option><option value="m">m · Meters</option></select></label></div>
+              <button id="mm-calibrate" type="button" class="button primary mm-primary">Recover True Scale</button>
+              <progress id="mm-progress" class="mm-progress hidden" max="100" value="0" aria-label="Calibration progress"></progress>
+              <p id="mm-status" class="mm-status" role="status">Loading calibrated scale...</p>
+              <details class="mm-advanced"><summary>Calibration Parameters</summary><div class="mm-input-row"><label class="mm-field">Sampled views<input id="mm-views" type="number" min="3" max="64" value="24" /></label><label class="mm-field">Render width (px)<input id="mm-width" type="number" min="800" max="3200" step="100" value="2200" /></label></div><div class="mm-input-row"><label class="mm-field">Inner corner cols<input id="mm-grid-cols" type="number" min="3" max="30" placeholder="Auto" /></label><label class="mm-field">Inner corner rows<input id="mm-grid-rows" type="number" min="3" max="30" placeholder="Auto" /></label></div></details>
+            </div>
+            <div class="mm-measurement">
+              <div class="mm-measurement-heading"><div><div class="eyebrow">ARTIFACT MEASUREMENT</div><h3>Pick surface points to record dimensions</h3></div><span class="count-pill" id="mm-record-count">0</span></div>
+              <div class="mm-tools" role="group" aria-label="Measurement tools"><button type="button" class="button ghost active" data-mm-tool="orbit" aria-pressed="true">Orbit</button><button type="button" class="button ghost" data-mm-tool="distance" aria-pressed="false">2-Point Distance</button><button type="button" class="button ghost" data-mm-tool="polyline" aria-pressed="false">Polyline Length</button><button type="button" class="button ghost" data-mm-tool="angle" aria-pressed="false">3-Point Angle</button></div>
+              <p id="mm-pick-help" class="mm-pick-help">Choose a measurement tool, then click on the surface of either mesh to pick points.</p>
+              <div class="mm-edit-tools"><button id="mm-finish" type="button" class="button ghost compact" disabled>Finish Polyline</button><button id="mm-cancel" type="button" class="button ghost compact" disabled>Cancel Picking</button><button id="mm-undo" type="button" class="button ghost compact" disabled>Undo Last</button></div>
+              <div id="mm-records" class="mm-records" aria-live="polite"></div>
+              <div class="mm-bottom-tools"><label class="mm-target">Target mesh<select id="mm-target" class="select-control"><option value="b">Right mesh (ArchMVS)</option><option value="a">Left mesh (Raw Recon)</option></select></label><button id="mm-bounds" class="button ghost compact" type="button">XYZ Bounding Box</button><button id="mm-export-mesh" class="button ghost compact" type="button" disabled>Download cm-Scale PLY</button><button id="mm-json" class="button ghost compact" type="button">Export JSON</button><button id="mm-csv" class="button ghost compact" type="button">Export CSV</button></div>
+              <p class="mm-footnote">Surface picks intersect the geometry-preserving 3D mesh in native coordinates. Polylines sum straight segments between picked points; XYZ dimensions follow world axes (ArchMVS segmented mesh recommended).</p>
+            </div>
+            <details class="mm-evidence-details"><summary>Calibration Evidence · Camera Renders &amp; Detected Corners</summary><div id="mm-evidence" class="mm-evidence">Loading camera renders and detected checkerboard corners...</div></details>
           </section>
-          <div id="mm-livebar" class="mm-livebar glass-panel hidden"><select id="mm-live-tool"><option value="orbit">Orbit</option></select><span id="mm-live-value"></span><button id="mm-camera-view" type="button"></button><button id="mm-live-finish" type="button"></button><button id="mm-live-cancel" type="button"></button></div>
+
+          <div id="mm-livebar" class="mm-livebar glass-panel hidden" aria-label="Mesh measurement toolbar">
+            <span class="mm-live-brand">MESMESH</span><select id="mm-live-tool" class="select-control" aria-label="Active measurement tool"><option value="orbit">Orbit Model</option><option value="distance">2-Point Distance</option><option value="polyline">Polyline Length</option><option value="angle">3-Point Angle</option></select><span id="mm-live-value">Select a tool to start picking</span><button id="mm-camera-view" class="button ghost compact" type="button">Capture View</button><button id="mm-live-finish" class="button ghost compact" type="button" disabled>Finish Polyline</button><button id="mm-live-cancel" class="button ghost compact" type="button" disabled>Cancel Picking</button>
+          </div>
 
           <section class="content-grid">
             <div class="viewer-column">
@@ -348,6 +373,6 @@
       <output id="editor-alignment-strength-value">0.50</output><input id="editor-alignment-strength" type="range" value="0.5"><p id="editor-alignment-strength-help"></p><button id="editor-auto-align" type="button"></button><button id="editor-alignment-cancel" type="button"></button><div id="editor-alignment-preview"><select id="editor-alignment-candidate"></select><button id="editor-alignment-apply" type="button"></button><button id="editor-alignment-discard" type="button"></button></div>
       <button id="editor-refine" type="button"></button><button id="editor-reset" type="button"></button><p id="editor-background-evaluation"></p><p id="editor-metrics"></p><button id="editor-evaluate" type="button"></button><a id="editor-evaluation-download"></a><a id="editor-original-download"></a><div id="editor-status"></div><a id="editor-download"></a><button id="editor-save" type="button"></button><button id="editor-save-next" type="button"></button>
     </dialog>
-    <script type="module" src="./static/app.js?v=ghpages-v1"></script>
+    <script type="module" src="./static/app.js?v=ghpages-v3"></script>
   </body>
 </html>

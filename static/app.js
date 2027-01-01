@@ -1139,8 +1139,9 @@ function renderCases() {
   $$(".case-item").forEach((item) => item.addEventListener("click", () => {
     if (state.mode === "alignment-review") { alignmentReview.setCase(item.dataset.case); return; }
     if (state.mode === "features60") { if (!features60.setCase(item.dataset.case)) toast("This artifact is not in the 60-frame batch list yet", "info"); return; }
-    if (state.mode === "eval-dashboard") setViewMode("inspect");
-    selectCase(item.dataset.case);
+    if (state.mode === "eval-dashboard") setViewMode("compare");
+    const feat = window.__meshscopeFeaturedMap?.get(item.dataset.case);
+    selectCase(item.dataset.case, feat ? { poseSource: feat.poseSource, method: feat.method || feat.methods?.[0], frameCount: feat.frameCount } : {});
   }));
 }
 
@@ -1207,6 +1208,18 @@ async function loadIndex(force = false) {
         renderSources();
         setViewMode("mesmesh");
         selectCase(group.case, { poseSource: group.poseSource, method: group.method, sourceGroup: group.sourceGroup, frameCount: group.frameCount });
+        return;
+      }
+    }
+    if (!initialLinkHandled && window.__MESHSCOPE_STATIC__ && !params.has("mode") && !params.has("group")) {
+      const h149 = state.index.groups.find((g) => g.id === "grp_aa157d12d65ba6997a")
+        || state.index.groups.find((g) => g.case === "H149-3" && g.poseSource === "colmap" && g.method === "2dgs" && g.frameCount === 100);
+      if (h149) {
+        initialLinkHandled = true;
+        state.sourceId = h149.sourceId;
+        renderSources();
+        setViewMode("mesmesh");
+        selectCase(h149.case, { poseSource: h149.poseSource, method: h149.method, sourceGroup: h149.sourceGroup, frameCount: h149.frameCount });
         return;
       }
     }
