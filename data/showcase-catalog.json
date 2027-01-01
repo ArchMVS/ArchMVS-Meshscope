@@ -1,0 +1,1946 @@
+{
+  "hero": {
+    "case": "H149-3",
+    "category": "Ding",
+    "poseSource": "colmap",
+    "method": "2dgs",
+    "frameCount": 100,
+    "groupId": "grp_aa157d12d65ba6997a",
+    "thumbnail": "./data/features60/thumbs/H149-3.webp",
+    "models": {
+      "raw": "./data/models/mesmesh_asset_2fa5b9690a33d04d09.glb",
+      "rawFast": "./data/models/asset_2fa5b9690a33d04d09.glb",
+      "post": "./data/models/asset_61bbb1f7c9b6872e6c.glb",
+      "gt": "./data/models/asset_092b750054a461b686.glb",
+      "eval_pred": "./data/models/asset_1e72e67c17d7e42d24.glb",
+      "eval_gt": "./data/models/asset_584121b0f533b55ec4.glb"
+    },
+    "rawAssetId": "asset_2fa5b9690a33d04d09",
+    "postAssetId": "asset_61bbb1f7c9b6872e6c",
+    "mesmeshUrl": "./data/mesmesh/grp_aa157d12d65ba6997a.json",
+    "metrics": {
+      "geometric": {
+        "CD_L2": 54.58928680419922,
+        "F-Score": 0.8039053375633625,
+        "NC": 0.9177798628807068
+      },
+      "texture": {
+        "psnr": 16.924948946634927,
+        "lpips": 0.20799020528793336,
+        "ssim": 0.634728733698527,
+        "mask_overlap_iou": 0.933607433146617,
+        "mask_intersection_coverage": 0.0534820556640625,
+        "mask_union_coverage": 0.05702412923177083
+      },
+      "texture_status": "success",
+      "alignment": {
+        "candidate_count": 133,
+        "score": -0.7921642732042391,
+        "source_overlap": 0.9789375,
+        "target_overlap": 0.9286875,
+        "alignment_mode": "bounded Sim(3)",
+        "normalized_scale": 0.9947726105964348,
+        "scale": 152.115024217671,
+        "elapsed_seconds": 22.748674869537354,
+        "transformation": [
+          [
+            -22.613129326446728,
+            -135.0502214623833,
+            -66.25001628505191,
+            259.5813661257758
+          ],
+          [
+            47.929697710049105,
+            57.03386532535296,
+            -132.6230103572348,
+            260.82878401686776
+          ],
+          [
+            142.58461015211714,
+            -40.590103248868076,
+            34.07422865975946,
+            589.0878194854561
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "icp_with_scaling": true,
+        "alignment_point_count": 100000,
+        "aligned_predict_point_cloud": "Main Experiments/H149-3/colmap/2dgs/frames_100/evaluation/aligned_predict_red.ply",
+        "aligned_gt_point_cloud": "Main Experiments/H149-3/colmap/2dgs/frames_100/evaluation/aligned_gt_green.ply"
+      }
+    },
+    "metricsSource": "Automatic Evaluation"
+  },
+  "gallery": [
+    {
+      "case": "H466-1",
+      "category": "Ding",
+      "poseSource": "colmap",
+      "frameCount": 100,
+      "thumbnail": "./data/features60/thumbs/H466-1.webp",
+      "gtUrl": "./data/models/asset_578c5a2acabac4bea7.glb",
+      "methods": [
+        {
+          "method": "2dgs",
+          "label": "2DGS",
+          "groupId": "grp_4666edbf475f3092f9",
+          "reconUrl": "./data/models/corr_a8c1f32a074548f1b581ea3fb361c781.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 71.23783874511719,
+              "F-Score": 0.6365168496295361,
+              "NC": 0.8307722806930542
+            },
+            "texture": {
+              "psnr": 14.280115636189779,
+              "lpips": 0.15795355240503947,
+              "ssim": 0.6889315446217855,
+              "mask_overlap_iou": 0.9663928385761008,
+              "mask_intersection_coverage": 0.0503692626953125,
+              "mask_union_coverage": 0.05211995442708333
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 81.15,
+              "correctedMeshSha256": "d209be4c382adbae40b42163f69881e882966aa5bb768aab00390e988774f9c0"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "gsdf",
+          "label": "GSDF",
+          "groupId": "grp_0504fd5bdb90d6de9a",
+          "reconUrl": "./data/models/corr_b3b60632575c4b25b28487f464b6a852.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 267.1092529296875,
+              "F-Score": 0.312098242250341,
+              "NC": 0.7246826887130737
+            },
+            "texture": {
+              "psnr": 7.9987513542175295,
+              "lpips": 0.3095885694026947,
+              "ssim": 0.28330605328083036,
+              "mask_overlap_iou": 0.7666353972779871,
+              "mask_intersection_coverage": 0.041888427734375,
+              "mask_union_coverage": 0.05469563802083333
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 78.077,
+              "correctedMeshSha256": "b05109c1a9a608e1a95092be59a62ad95f019c21ec4200341443ccdedb7e1b52"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_a7cf20c90170628693",
+          "reconUrl": "./data/models/corr_32d9fb277b39429b8832e1c1684928ea.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 168.2284393310547,
+              "F-Score": 0.41326284884093867,
+              "NC": 0.7480052411556244
+            },
+            "texture": {
+              "psnr": 11.823887125651042,
+              "lpips": 0.23702422281106314,
+              "ssim": 0.49681892395019533,
+              "mask_overlap_iou": 0.8425984245964161,
+              "mask_intersection_coverage": 0.0465118408203125,
+              "mask_union_coverage": 0.05522562662760417
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 78.511,
+              "correctedMeshSha256": "8951e8fd3b74f6994ca3a32aaebf01c240853dd5732572fd371a03e8e5f7cde3"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_aca716b06828379e62",
+          "reconUrl": "./data/models/corr_859bcc8157a84db4873a0d97297da782.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 99.00697326660156,
+              "F-Score": 0.5910909844213568,
+              "NC": 0.8187262117862701
+            },
+            "texture": {
+              "psnr": 13.74118512471517,
+              "lpips": 0.10821655342976252,
+              "ssim": 0.6689457933108012,
+              "mask_overlap_iou": 0.9515709316181176,
+              "mask_intersection_coverage": 0.05013224283854167,
+              "mask_union_coverage": 0.052693684895833336
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 76.758,
+              "correctedMeshSha256": "ce946144abf2a61dd9cbc2561bb7ed06bca69f5ab2443268289cf3ba0d17b133"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        }
+      ]
+    },
+    {
+      "case": "H455-6",
+      "category": "Ding",
+      "poseSource": "colmap",
+      "frameCount": 20,
+      "thumbnail": "./data/features60/thumbs/H455-6.webp",
+      "gtUrl": "./data/models/asset_e71f7be6234151eeb5.glb",
+      "methods": [
+        {
+          "method": "2dgs",
+          "label": "2DGS",
+          "groupId": "grp_81271e49b58c17ffd3",
+          "reconUrl": "./data/models/asset_bda48aae55c5d90b4d.glb",
+          "reconKind": "Raw Reconstruction",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 137.11183166503906,
+              "F-Score": 0.5038979389826298,
+              "NC": 0.8171547651290894
+            },
+            "texture": {
+              "psnr": 10.630002848307292,
+              "lpips": 0.2585001915693283,
+              "ssim": 0.48703150351842245,
+              "mask_overlap_iou": 0.8945489739934167,
+              "mask_intersection_coverage": 0.04492390950520833,
+              "mask_union_coverage": 0.05035400390625
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.422198068964197,
+              "source_overlap": 0.8451875,
+              "target_overlap": 0.732,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.9603807319238081,
+              "scale": 271.4438101909418,
+              "elapsed_seconds": 34.49298882484436,
+              "transformation": [
+                [
+                  188.7169387645119,
+                  39.75107451730659,
+                  -191.01704423701656,
+                  -363.16787334324977
+                ],
+                [
+                  -104.36322607355427,
+                  -203.97122643911416,
+                  -145.55341947003774,
+                  525.9491344201691
+                ],
+                [
+                  -164.85137596589365,
+                  174.63485605863445,
+                  -126.52443630582799,
+                  408.6656265155796
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H455-6/colmap/2dgs/frames_20/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H455-6/colmap/2dgs/frames_20/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "gsdf",
+          "label": "GSDF",
+          "groupId": "grp_47374f0a304ac79e3d",
+          "reconUrl": "./data/models/asset_3914f124ba91c00ebb.glb",
+          "reconKind": "Raw Reconstruction",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 200.10354614257812,
+              "F-Score": 0.2749516017142903,
+              "NC": 0.7412362992763519
+            },
+            "texture": {
+              "psnr": 7.089776802062988,
+              "lpips": 0.40514664848645526,
+              "ssim": 0.2903054982423782,
+              "mask_overlap_iou": 0.7834743244876842,
+              "mask_intersection_coverage": 0.04602457682291667,
+              "mask_union_coverage": 0.058904012044270836
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.14047938954506844,
+              "source_overlap": 0.6636875,
+              "target_overlap": 0.673625,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 1.1097786122884339,
+              "scale": 219.186668181912,
+              "elapsed_seconds": 36.72450399398804,
+              "transformation": [
+                [
+                  215.46738336746554,
+                  11.831700364664785,
+                  -38.42672351300877,
+                  -100.45562424403234
+                ],
+                [
+                  20.20659378091198,
+                  149.2398666204702,
+                  159.25436034082793,
+                  155.6669092211163
+                ],
+                [
+                  34.76054920793831,
+                  -160.09456138880728,
+                  145.61672685916008,
+                  723.1922602848055
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H455-6/colmap/gsdf/frames_20/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H455-6/colmap/gsdf/frames_20/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_4ce1894c7cc92c978d",
+          "reconUrl": "./data/models/corr_baf35a635d4b43abb07e364cc0091867.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 554.7576293945312,
+              "F-Score": 0.16222930883859815,
+              "NC": 0.7131597697734833
+            },
+            "texture": {
+              "psnr": 7.82608896891276,
+              "lpips": 0.35344399015108746,
+              "ssim": 0.2900901665290197,
+              "mask_overlap_iou": 0.45803042614185646,
+              "mask_intersection_coverage": 0.023988850911458335,
+              "mask_union_coverage": 0.05186665852864583
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 78.057,
+              "correctedMeshSha256": "aaf5ebdc162a0c52ecfd56e2742a965529514a8a77c9ce1108b70d6e06b21115"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_7f36b57ce739a00075",
+          "reconUrl": "./data/models/corr_bd64046e82ca473db310b2357b7518d7.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 210.77853393554688,
+              "F-Score": 0.35138933651800786,
+              "NC": 0.7555746138095856
+            },
+            "texture": {
+              "psnr": 11.3715425491333,
+              "lpips": 0.26524394055207573,
+              "ssim": 0.5053117493788402,
+              "mask_overlap_iou": 0.8473086390371984,
+              "mask_intersection_coverage": 0.04567769368489583,
+              "mask_union_coverage": 0.0542083740234375
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 75.352,
+              "correctedMeshSha256": "a72d6bfaf580e6c64848fece0af055c30e0262fdce21f55789bf7f9dc10b3335"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        }
+      ]
+    },
+    {
+      "case": "H316-1",
+      "category": "Dou",
+      "poseSource": "colmap",
+      "frameCount": 60,
+      "thumbnail": "./data/features60/thumbs/H316-1.webp",
+      "gtUrl": "./data/models/asset_84d8ec80a257abe206.glb",
+      "methods": [
+        {
+          "method": "2dgs",
+          "label": "2DGS",
+          "groupId": "grp_99ffb656ff5ee9c1da",
+          "reconUrl": "./data/models/corr_2cdf8f4eb7734b6fa983334978b5ab27.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 10.049839973449707,
+              "F-Score": 0.7378121221887893,
+              "NC": 0.9019134640693665
+            },
+            "texture": {
+              "psnr": 15.743342717488607,
+              "lpips": 0.16851049413283667,
+              "ssim": 0.628387991587321,
+              "mask_overlap_iou": 0.9663331428263581,
+              "mask_intersection_coverage": 0.05672098795572917,
+              "mask_union_coverage": 0.05863037109375
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 62.33,
+              "correctedMeshSha256": "e83a8fd647b4dc9f0693a7a7fdea26f932c50318e6288661bc9a7c0053d67603"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "gsdf",
+          "label": "GSDF",
+          "groupId": "grp_349bd95c3f4785e443",
+          "reconUrl": "./data/models/asset_5bbfaa1fb9e6765c1e.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 18.886449813842773,
+              "F-Score": 0.5055511802048177,
+              "NC": 0.8471702039241791
+            },
+            "texture": {
+              "psnr": 13.73658701578776,
+              "lpips": 0.15219177504380543,
+              "ssim": 0.5640944163004558,
+              "mask_overlap_iou": 0.8846965972198508,
+              "mask_intersection_coverage": 0.05193888346354167,
+              "mask_union_coverage": 0.0585540771484375
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.8634848001136495,
+              "source_overlap": 1.0,
+              "target_overlap": 1.0,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.8515030945407929,
+              "scale": 222.69545342194394,
+              "elapsed_seconds": 22.94096088409424,
+              "transformation": [
+                [
+                  2.750030206067636,
+                  -212.8686587038977,
+                  -65.36540713767823,
+                  7.508597039061307
+                ],
+                [
+                  -92.89437691880401,
+                  58.313841623713294,
+                  -193.81278488984418,
+                  -192.90067273324635
+                ],
+                [
+                  202.3767206116807,
+                  29.65965258551054,
+                  -88.07515505392911,
+                  -102.98790092874526
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H316-1/colmap/gsdf/frames_60/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H316-1/colmap/gsdf/frames_60/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_88350ea541f4f34ffb",
+          "reconUrl": "./data/models/corr_332cedf6360f4d63abe86c03d60de611.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 49.671142578125,
+              "F-Score": 0.3449094384455754,
+              "NC": 0.8318252861499786
+            },
+            "texture": {
+              "psnr": 10.108367156982421,
+              "lpips": 0.25897473891576134,
+              "ssim": 0.41851736505826315,
+              "mask_overlap_iou": 0.9062354918452401,
+              "mask_intersection_coverage": 0.05512288411458333,
+              "mask_union_coverage": 0.06057332356770833
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 55.442,
+              "correctedMeshSha256": "12122a352594cfaa26404f1977f81bab40df8f041816c0e0b3d985519799d639"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_26e974df89a4b33fd7",
+          "reconUrl": "./data/models/corr_db599355b074473080863b61f086532c.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 14.252521514892578,
+              "F-Score": 0.5447873166846523,
+              "NC": 0.8785980343818665
+            },
+            "texture": {
+              "psnr": 9.732852999369303,
+              "lpips": 0.2201409161090851,
+              "ssim": 0.4575733522574107,
+              "mask_overlap_iou": 0.9268752839994439,
+              "mask_intersection_coverage": 0.05526123046875,
+              "mask_union_coverage": 0.059552001953125
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 56.48,
+              "correctedMeshSha256": "b90f9740ba0b1e075343941c1429f7f04dbc3f6aa32d120132fbac805f1d689c"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        }
+      ]
+    },
+    {
+      "case": "H54-1",
+      "category": "Gui",
+      "poseSource": "colmap",
+      "frameCount": 100,
+      "thumbnail": "./data/features60/thumbs/H54-1.webp",
+      "gtUrl": "./data/models/asset_c22ace49efd5bdea4d.glb",
+      "methods": [
+        {
+          "method": "2dgs",
+          "label": "2DGS",
+          "groupId": "grp_7bd286d5be0ee5b3b8",
+          "reconUrl": "./data/models/asset_9f22a9ace30cc16053.glb",
+          "reconKind": "Raw Reconstruction",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 35.85316848754883,
+              "F-Score": 0.7164800216785593,
+              "NC": 0.9099037647247314
+            },
+            "texture": {
+              "psnr": 14.621653938293457,
+              "lpips": 0.12946543494860333,
+              "ssim": 0.7027424613634745,
+              "mask_overlap_iou": 0.9621814251428334,
+              "mask_intersection_coverage": 0.0367095947265625,
+              "mask_union_coverage": 0.03801167805989583
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.8049831987873015,
+              "source_overlap": 0.9820625,
+              "target_overlap": 0.946875,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 1.0433994132827098,
+              "scale": 292.76172047240544,
+              "elapsed_seconds": 18.67895483970642,
+              "transformation": [
+                [
+                  -33.07997918701226,
+                  -241.47203878027707,
+                  -162.19246110176115,
+                  557.0377545703502
+                ],
+                [
+                  -165.5644496456287,
+                  -118.5875472680157,
+                  210.32078266414797,
+                  191.51503020210447
+                ],
+                [
+                  -239.17264259210341,
+                  115.48884402493323,
+                  -123.15924210247852,
+                  445.4578410784199
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H54-1/colmap/2dgs/source_31/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H54-1/colmap/2dgs/source_31/frames_100/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "gsdf",
+          "label": "GSDF",
+          "groupId": "grp_4ef1e0470b8f545bf6",
+          "reconUrl": "./data/models/asset_54dbab435edcc574dd.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 119.41130828857422,
+              "F-Score": 0.33365017165306193,
+              "NC": 0.8490909934043884
+            },
+            "texture": {
+              "psnr": 12.774004173278808,
+              "lpips": 0.16291137139002482,
+              "ssim": 0.5832685689131419,
+              "mask_overlap_iou": 0.9174669894112174,
+              "mask_intersection_coverage": 0.0366546630859375,
+              "mask_union_coverage": 0.0399932861328125
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.5724871966521754,
+              "source_overlap": 0.91225,
+              "target_overlap": 0.8239375,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 1.0477603341952968,
+              "scale": 288.1135182781145,
+              "elapsed_seconds": 23.94610834121704,
+              "transformation": [
+                [
+                  -33.21826222978774,
+                  -237.36963686146223,
+                  -159.8799611123432,
+                  116.45664056160435
+                ],
+                [
+                  -161.99005089776233,
+                  -117.094093715607,
+                  207.50324344851967,
+                  120.0833460010291
+                ],
+                [
+                  -235.93467290580085,
+                  113.81576396866605,
+                  -119.95916558418364,
+                  442.23022687028686
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H54-1/colmap/gsdf/source_31/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H54-1/colmap/gsdf/source_31/frames_100/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_9245a9f83b2ef9d629",
+          "reconUrl": "./data/models/corr_e509a3d854df4edeb4d2d4bfa43274b9.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 74.19294738769531,
+              "F-Score": 0.5946144925791301,
+              "NC": 0.9009270668029785
+            },
+            "texture": {
+              "psnr": 13.502377192179361,
+              "lpips": 0.15499989787737528,
+              "ssim": 0.6081781665484111,
+              "mask_overlap_iou": 0.9643461246662295,
+              "mask_intersection_coverage": 0.03676554361979167,
+              "mask_union_coverage": 0.038104248046875
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 30.165,
+              "correctedMeshSha256": "b37f95a266d27892aa34ebb8e6cd1fc1c94ccd29e4b29380f83c288c27b848ca"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_2cfa3c2cc2e02ca203",
+          "reconUrl": "./data/models/corr_51a31ec4de9b49388655424e07793d5b.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 49.18732452392578,
+              "F-Score": 0.5794522761976989,
+              "NC": 0.8866741359233856
+            },
+            "texture": {
+              "psnr": 13.947340901692709,
+              "lpips": 0.12845714489618937,
+              "ssim": 0.6777491966883341,
+              "mask_overlap_iou": 0.94017083309696,
+              "mask_intersection_coverage": 0.03635965983072917,
+              "mask_union_coverage": 0.038508097330729164
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA GeForce RTX 4090",
+              "elapsedSeconds": 17.625,
+              "correctedMeshSha256": "18989394a4b22320bb72b926a8a31524dda0dc57bfb6640ea367bc89f76a5bf7"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        }
+      ]
+    },
+    {
+      "case": "H335-3",
+      "category": "Jar",
+      "poseSource": "colmap",
+      "frameCount": 100,
+      "thumbnail": "./data/features60/thumbs/H335-3.webp",
+      "gtUrl": "./data/models/asset_1827871917aa99b189.glb",
+      "methods": [
+        {
+          "method": "2dgs",
+          "label": "2DGS",
+          "groupId": "grp_ec69669173e87aa7d3",
+          "reconUrl": "./data/models/asset_66caa9e8e5854dc693.glb",
+          "reconKind": "Raw Reconstruction",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 24.38650894165039,
+              "F-Score": 0.7671829825243411,
+              "NC": 0.8771721720695496
+            },
+            "texture": {
+              "psnr": 10.705057017008464,
+              "lpips": 0.21244681080182393,
+              "ssim": 0.5165513058503469,
+              "mask_overlap_iou": 0.9754490766532103,
+              "mask_intersection_coverage": 0.0595977783203125,
+              "mask_union_coverage": 0.06108805338541667
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.6907351060772571,
+              "source_overlap": 0.934,
+              "target_overlap": 0.93825,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 1.019774871371637,
+              "scale": 267.1047920521023,
+              "elapsed_seconds": 28.11979866027832,
+              "transformation": [
+                [
+                  7.932684007603718,
+                  -151.15520956953807,
+                  220.07758877637136,
+                  188.16103781911426
+                ],
+                [
+                  238.59599787139035,
+                  -94.78801285648274,
+                  -73.70313667457519,
+                  207.34987619402293
+                ],
+                [
+                  119.80814772538132,
+                  198.77702376257116,
+                  132.20693060465618,
+                  50.472995238319584
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H335-3/colmap/2dgs/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H335-3/colmap/2dgs/frames_100/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "gsdf",
+          "label": "GSDF",
+          "groupId": "grp_cd9d196c9c1895b057",
+          "reconUrl": "./data/models/asset_f65ece43d9bc0682cc.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 63.49827194213867,
+              "F-Score": 0.6535280241171169,
+              "NC": 0.8435178399085999
+            },
+            "texture": {
+              "psnr": 9.18370107014974,
+              "lpips": 0.22069192230701445,
+              "ssim": 0.41726332108179726,
+              "mask_overlap_iou": 0.9561139932588844,
+              "mask_intersection_coverage": 0.05814208984375,
+              "mask_union_coverage": 0.0608123779296875
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.5637893196070842,
+              "source_overlap": 0.864875,
+              "target_overlap": 0.9269375,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 1.0053078592792668,
+              "scale": 258.150262121908,
+              "elapsed_seconds": 27.717543840408325,
+              "transformation": [
+                [
+                  -14.61458103489295,
+                  -144.41770250498791,
+                  213.4748206650293,
+                  230.18904833183896
+                ],
+                [
+                  231.2969841646397,
+                  -101.6816163296188,
+                  -52.95386530318206,
+                  -110.45223916206257
+                ],
+                [
+                  113.7087374440723,
+                  188.27090571139226,
+                  135.15157019101417,
+                  453.0134507554032
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H335-3/colmap/gsdf/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H335-3/colmap/gsdf/frames_100/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_5a905f56bc26a194ec",
+          "reconUrl": "./data/models/corr_72a67563f123426d8392c2c7a26251c7.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 81.12567901611328,
+              "F-Score": 0.593863523760529,
+              "NC": 0.8183453679084778
+            },
+            "texture": {
+              "psnr": 7.340280628204345,
+              "lpips": 0.3256799002488454,
+              "ssim": 0.34235315124193827,
+              "mask_overlap_iou": 0.9187364898550415,
+              "mask_intersection_coverage": 0.05588887532552083,
+              "mask_union_coverage": 0.0608642578125
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA GeForce RTX 4090",
+              "elapsedSeconds": 42.561,
+              "correctedMeshSha256": "56e941a80424943b5f828d5a2e59ee29b6aae6dba00cbe7e1256adf476b44315"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_2097866d8ecf3b649d",
+          "reconUrl": "./data/models/asset_bb29d1020ce964ba53.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 77.66486358642578,
+              "F-Score": 0.6369566234073655,
+              "NC": 0.8044628500938416
+            },
+            "texture": {
+              "psnr": 8.006272093454998,
+              "lpips": 0.3386686851580938,
+              "ssim": 0.34842474361260733,
+              "mask_overlap_iou": 0.8779584026131405,
+              "mask_intersection_coverage": 0.055739339192708334,
+              "mask_union_coverage": 0.0634857177734375
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.473605555136061,
+              "source_overlap": 0.813,
+              "target_overlap": 0.9084375,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 1.0237016377623367,
+              "scale": 262.2255268204914,
+              "elapsed_seconds": 35.879637241363525,
+              "transformation": [
+                [
+                  -67.20244637395272,
+                  98.97132241663442,
+                  -233.3468136845757,
+                  -50.61509208528783
+                ],
+                [
+                  -218.8049352122837,
+                  -144.51181180314634,
+                  1.7214797135443447,
+                  195.70908781566558
+                ],
+                [
+                  -127.94709236394586,
+                  195.14927748971573,
+                  119.61825933835127,
+                  29.029488324343617
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/H335-3/colmap/openmvs/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H335-3/colmap/openmvs/frames_100/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        }
+      ]
+    },
+    {
+      "case": "M49",
+      "category": "Jar",
+      "poseSource": "colmap",
+      "frameCount": 40,
+      "thumbnail": "./data/features60/thumbs/M49.webp",
+      "gtUrl": "./data/models/asset_f740e047e82348a890.glb",
+      "methods": [
+        {
+          "method": "2dgs",
+          "label": "2DGS",
+          "groupId": "grp_82e455b303e7d45909",
+          "reconUrl": "./data/models/asset_9bf5d15f964c2c2b23.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 12.152874946594238,
+              "F-Score": 0.8828182082784376,
+              "NC": 0.9499991536140442
+            },
+            "texture": {
+              "psnr": 13.639443588256835,
+              "lpips": 0.20810532967249554,
+              "ssim": 0.6295467138290405,
+              "mask_overlap_iou": 0.9828887291407108,
+              "mask_intersection_coverage": 0.06177469889322917,
+              "mask_union_coverage": 0.06285298665364583
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.8409204059925365,
+              "source_overlap": 0.98975,
+              "target_overlap": 0.97475,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.9849805202091287,
+              "scale": 304.6758749916733,
+              "elapsed_seconds": 29.82945156097412,
+              "transformation": [
+                [
+                  -96.47851436998627,
+                  -108.66121773688472,
+                  267.7910096079442,
+                  64.14296871642475
+                ],
+                [
+                  178.2376343946613,
+                  -244.6039129424232,
+                  -35.03798311246543,
+                  308.22575284662946
+                ],
+                [
+                  227.4876496698201,
+                  145.56460536521473,
+                  141.02377003368122,
+                  343.49128518110547
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/M49/colmap/2dgs/frames_40/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/M49/colmap/2dgs/frames_40/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "gsdf",
+          "label": "GSDF",
+          "groupId": "grp_870ecae99fe6eaf19c",
+          "reconUrl": "./data/models/asset_defb560f70abf07f70.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 12173.462890625,
+              "F-Score": 0.032376094636541806,
+              "NC": 0.6648489534854889
+            },
+            "texture": {
+              "psnr": 9.797467581431071,
+              "lpips": 0.1489928441743056,
+              "ssim": 0.6467007696628571,
+              "mask_overlap_iou": 0.04351719154004849,
+              "mask_intersection_coverage": 0.0027242024739583333,
+              "mask_union_coverage": 0.062371826171875
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": 0.05461125940452305,
+              "source_overlap": 0.91375,
+              "target_overlap": 0.034625,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.36988427726869555,
+              "scale": 108.61008803235136,
+              "elapsed_seconds": 39.37755799293518,
+              "transformation": [
+                [
+                  -23.316622949211734,
+                  -47.102930539864786,
+                  -95.0463058261395,
+                  -290.406202714079
+                ],
+                [
+                  55.16629442322852,
+                  77.73575371731839,
+                  -52.05750451188768,
+                  -365.0747842260413
+                ],
+                [
+                  90.6044495389112,
+                  -59.45265133660761,
+                  7.236518167865408,
+                  570.3379785276007
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Main Experiments/M49/colmap/gsdf/frames_40/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/M49/colmap/gsdf/frames_40/evaluation/aligned_gt_green.ply"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_c6217aaaec9c5f60c0",
+          "reconUrl": "./data/models/corr_2e0daa78777c4448983454c2a8f81fb6.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 34.32621383666992,
+              "F-Score": 0.7174728952607254,
+              "NC": 0.9349342584609985
+            },
+            "texture": {
+              "psnr": 11.933078893025716,
+              "lpips": 0.2450429270664851,
+              "ssim": 0.44491504232088724,
+              "mask_overlap_iou": 0.9610205951357668,
+              "mask_intersection_coverage": 0.06059977213541667,
+              "mask_union_coverage": 0.06306355794270833
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA GeForce RTX 4090",
+              "elapsedSeconds": 20.154,
+              "correctedMeshSha256": "735d6cf70c8f0757fca2c9d3b240eca73c191707e3ac1567cc3c8a5eb6737732",
+              "textureRecovery": {
+                "priorEvaluationId": "763d442d0667494e82476bdb837202ab",
+                "reuseGeometry": true,
+                "sourceMeshSha256": "735d6cf70c8f0757fca2c9d3b240eca73c191707e3ac1567cc3c8a5eb6737732",
+                "evalTextureSha256": "74104673e2ce6b7efca3c12e28292e594a4671d637b8246f1c6e5a9ff6479ba2",
+                "meshIOSha256": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "scriptSha256": "f05cfa0530b2b17e2c88e23c254f1f75ce4d43638277ffafc266efa2217eddf5",
+                "device": "NVIDIA RTX A6000",
+                "viewBatchSize": 1,
+                "cameraSha256": "403a4f9fc4cea50ea26e5ae818cc3106ae4d8edaa01f0fc2ebe1e27d36681218",
+                "verifiedCachedGT": false,
+                "finishedAt": "2026-12-25T02:49:52Z",
+                "sourceRenderAndScoreSeconds": 0.9848,
+                "previousGeometryConfigurationUnchanged": true,
+                "scope": "Texture and mask scores only. Top-level configuration describes the preserved geometric evaluation."
+              }
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_65b719121b54fbaa7c",
+          "reconUrl": "./data/models/corr_2af5365c89b740979de904f93b8a785f.glb",
+          "reconKind": "ArchMVS (Reviewed)",
+          "metrics": {
+            "geometric": {
+              "CD_L2": 25.381433486938477,
+              "F-Score": 0.7014065001522636,
+              "NC": 0.9171589910984039
+            },
+            "texture": {
+              "psnr": 13.384935061136881,
+              "lpips": 0.13187440782785415,
+              "ssim": 0.6241686224937439,
+              "mask_overlap_iou": 0.9491665665949732,
+              "mask_intersection_coverage": 0.061339314778645834,
+              "mask_union_coverage": 0.0646270751953125
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "manual-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 75.748,
+              "correctedMeshSha256": "5a8d4f6d038d7307d08bcb3c3103819636bb1bf55acb9ee3c425d4c8731e239a"
+            }
+          },
+          "metricsSource": "Shared Reviewed Correction"
+        }
+      ]
+    },
+    {
+      "case": "caitao_01",
+      "category": "Painted Pottery",
+      "poseSource": "colmap",
+      "frameCount": 60,
+      "thumbnail": "./data/features60/thumbs/caitao_01.webp",
+      "gtUrl": "./data/models/asset_fde6f74b8c6e3832ca.glb",
+      "methods": [
+        {
+          "method": "2dgs",
+          "label": "2DGS",
+          "groupId": "grp_5393addc96286e82fe",
+          "reconUrl": "./data/models/asset_bb51cbf6abbf700c98.glb",
+          "reconKind": "Raw Reconstruction",
+          "metrics": {
+            "trial": "caitao_01/colmap/2dgs/frames_60",
+            "geometric": {
+              "CD_L2": 8.944278717041016,
+              "F-Score": 0.9422877617698676,
+              "NC": 0.9697601199150085
+            },
+            "texture": {
+              "psnr": 18.565415573120116,
+              "lpips": 0.18970366815725961,
+              "ssim": 0.7124898393948873,
+              "mask_overlap_iou": 0.9845531306240701,
+              "mask_intersection_coverage": 0.0520965576171875,
+              "mask_union_coverage": 0.05290425618489583
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.8724660211567707,
+              "source_overlap": 0.9920625,
+              "target_overlap": 0.9809375,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.9924628416232004,
+              "scale": 144.31040444804609,
+              "elapsed_seconds": 27.144839763641357,
+              "transformation": [
+                [
+                  10.683248351505883,
+                  -136.4069899167644,
+                  -45.87476581374454,
+                  84.48191267511251
+                ],
+                [
+                  56.11921599337594,
+                  -38.41080067198652,
+                  127.2821150829321,
+                  -144.86315313486065
+                ],
+                [
+                  -132.5216760869998,
+                  -27.26236096787696,
+                  50.202209846860924,
+                  518.1667347909561
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Painted Pottery/caitao_01/colmap/2dgs/frames_60/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Painted Pottery/caitao_01/colmap/2dgs/frames_60/evaluation/aligned_gt_green.ply"
+            },
+            "configuration": {
+              "engine": "archmvs",
+              "entrypoint": "eval3d.evalmesh.EvalMesh.align_and_evaluate",
+              "autoAlignment": true,
+              "seed": 0,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "image_size": 256,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "mask_mode": "intersection",
+              "alignment_point_count": 100000,
+              "prediction": {
+                "path": "Painted Pottery/caitao_01/colmap/2dgs/frames_60/segment3d/sam2_artifact/artifact_mesh.ply",
+                "size": 48770415,
+                "mtime_ns": 1796636536196367400
+              },
+              "ground_truth": {
+                "path": "GT-Dataset/Painted Pottery/Painted Pottery1/1 groundtruth/Scan.obj",
+                "size": 39793521,
+                "mtime_ns": 1709033250000000000
+              },
+              "gt_source_case": "caitao_01",
+              "ground_truth_sha256": "c7fe19905deb6cc53dc6d926461089aafce7619fb9d76f60054c9fac8e6bce6f",
+              "sourceFiles": {
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "74104673e2ce6b7efca3c12e28292e594a4671d637b8246f1c6e5a9ff6479ba2",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb"
+              },
+              "batch_id": "caitao_gt_20261223_v1",
+              "gpu_uuid": "GPU-2b5a1ad1-e985-c5b1-c151-9fbbb54f3df7",
+              "device": "NVIDIA GeForce RTX 4090",
+              "elapsedSeconds": 39.536,
+              "view_rendering": {
+                "mode": "native exact raster, views batched, fresh shared GT per case",
+                "GT_cached": true,
+                "Source_batch": 1,
+                "Target_batch": 1,
+                "gt_views_sha256": "54fabf9c512945461eb8559be8282607cc2151d19380324bc4fd8ded47ab98d3",
+                "camera_hash": "88887748db54cba72ce1ace90331e7bc4d43dfc46de01f9fb60e1451f308d9ba"
+              },
+              "evaluated_at": "2026-12-23T15:37:55.556274+00:00"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "gsdf",
+          "label": "GSDF",
+          "groupId": "grp_e4f9582b6310497262",
+          "reconUrl": "./data/models/asset_0e6184684c5320d3db.glb",
+          "reconKind": "Raw Reconstruction",
+          "metrics": {
+            "trial": "caitao_01/colmap/gsdf/frames_60",
+            "geometric": {
+              "CD_L2": 10.703962326049805,
+              "F-Score": 0.9229166250942545,
+              "NC": 0.9614079594612122
+            },
+            "texture": {
+              "psnr": 17.324550056457518,
+              "lpips": 0.17455386817455293,
+              "ssim": 0.6646246075630188,
+              "mask_overlap_iou": 0.9844833107913827,
+              "mask_intersection_coverage": 0.0519927978515625,
+              "mask_union_coverage": 0.05282389322916667
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.8628042209488649,
+              "source_overlap": 0.986625,
+              "target_overlap": 0.9795,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.9993181751668393,
+              "scale": 143.54049572349783,
+              "elapsed_seconds": 27.64442467689514,
+              "transformation": [
+                [
+                  10.680855890392921,
+                  -135.62090571878764,
+                  -45.79042653231749,
+                  -37.95749386603009
+                ],
+                [
+                  58.374717859216254,
+                  -37.79912308099738,
+                  125.56867651493428,
+                  19.791453436640715
+                ],
+                [
+                  -130.69883528499108,
+                  -27.965516960545422,
+                  52.34136250446573,
+                  533.9434667888269
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Painted Pottery/caitao_01/colmap/gsdf/frames_60/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Painted Pottery/caitao_01/colmap/gsdf/frames_60/evaluation/aligned_gt_green.ply"
+            },
+            "configuration": {
+              "engine": "archmvs",
+              "entrypoint": "eval3d.evalmesh.EvalMesh.align_and_evaluate",
+              "autoAlignment": true,
+              "seed": 0,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "image_size": 256,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "mask_mode": "intersection",
+              "alignment_point_count": 100000,
+              "prediction": {
+                "path": "Painted Pottery/caitao_01/colmap/gsdf/frames_60/segment3d/sam2_artifact/artifact_mesh.ply",
+                "size": 16315119,
+                "mtime_ns": 1796636790735996800
+              },
+              "ground_truth": {
+                "path": "GT-Dataset/Painted Pottery/Painted Pottery1/1 groundtruth/Scan.obj",
+                "size": 39793521,
+                "mtime_ns": 1709033250000000000
+              },
+              "gt_source_case": "caitao_01",
+              "ground_truth_sha256": "c7fe19905deb6cc53dc6d926461089aafce7619fb9d76f60054c9fac8e6bce6f",
+              "sourceFiles": {
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "74104673e2ce6b7efca3c12e28292e594a4671d637b8246f1c6e5a9ff6479ba2",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb"
+              },
+              "batch_id": "caitao_gt_20261223_v1",
+              "gpu_uuid": "GPU-2b5a1ad1-e985-c5b1-c151-9fbbb54f3df7",
+              "device": "NVIDIA GeForce RTX 4090",
+              "elapsedSeconds": 48.418,
+              "view_rendering": {
+                "mode": "native exact raster, views batched, fresh shared GT per case",
+                "GT_cached": true,
+                "Source_batch": 4,
+                "Target_batch": 1,
+                "gt_views_sha256": "54fabf9c512945461eb8559be8282607cc2151d19380324bc4fd8ded47ab98d3",
+                "camera_hash": "88887748db54cba72ce1ace90331e7bc4d43dfc46de01f9fb60e1451f308d9ba"
+              },
+              "evaluated_at": "2026-12-23T15:38:13.698699+00:00"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_831269686587b3e0d2",
+          "reconUrl": "./data/models/asset_56f04cc57f0e353880.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "trial": "caitao_01/colmap/instant_angelo/frames_60",
+            "geometric": {
+              "CD_L2": 115.6401138305664,
+              "F-Score": 0.8110196682423442,
+              "NC": 0.9473360478878021
+            },
+            "texture": {
+              "psnr": 14.262589581807454,
+              "lpips": 0.26269130905469257,
+              "ssim": 0.5009104828039805,
+              "mask_overlap_iou": 0.9090322376357519,
+              "mask_intersection_coverage": 0.047723388671875,
+              "mask_union_coverage": 0.05274251302083333
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.7403660533311709,
+              "source_overlap": 0.983125,
+              "target_overlap": 0.829125,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.9057052761361137,
+              "scale": 318.21754848126216,
+              "elapsed_seconds": 29.094034910202026,
+              "transformation": [
+                [
+                  -18.222200815602573,
+                  -24.52712588328824,
+                  316.7471857093082,
+                  -22.90391156021162
+                ],
+                [
+                  295.57672132140476,
+                  -117.61996443026284,
+                  7.896451211607113,
+                  -109.89234227364916
+                ],
+                [
+                  116.46785552996869,
+                  294.6631504358005,
+                  29.51736039894741,
+                  489.9273225889279
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Painted Pottery/caitao_01/colmap/instant_angelo/frames_60/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Painted Pottery/caitao_01/colmap/instant_angelo/frames_60/evaluation/aligned_gt_green.ply"
+            },
+            "configuration": {
+              "engine": "archmvs",
+              "entrypoint": "eval3d.evalmesh.EvalMesh.align_and_evaluate",
+              "autoAlignment": true,
+              "seed": 0,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "image_size": 256,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "mask_mode": "intersection",
+              "alignment_point_count": 100000,
+              "prediction": {
+                "path": "Painted Pottery/caitao_01/colmap/instant_angelo/frames_60/segment3d/sam2_artifact/artifact_mesh.obj",
+                "size": 10036234,
+                "mtime_ns": 1797350633289522100
+              },
+              "ground_truth": {
+                "path": "GT-Dataset/Painted Pottery/Painted Pottery1/1 groundtruth/Scan.obj",
+                "size": 39793521,
+                "mtime_ns": 1709033250000000000
+              },
+              "gt_source_case": "caitao_01",
+              "ground_truth_sha256": "c7fe19905deb6cc53dc6d926461089aafce7619fb9d76f60054c9fac8e6bce6f",
+              "sourceFiles": {
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "74104673e2ce6b7efca3c12e28292e594a4671d637b8246f1c6e5a9ff6479ba2",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb"
+              },
+              "batch_id": "caitao_gt_20261223_v1",
+              "gpu_uuid": "GPU-2b5a1ad1-e985-c5b1-c151-9fbbb54f3df7",
+              "device": "NVIDIA GeForce RTX 4090",
+              "elapsedSeconds": 51.847,
+              "view_rendering": {
+                "mode": "native exact raster, views batched, fresh shared GT per case",
+                "GT_cached": true,
+                "Source_batch": 4,
+                "Target_batch": 1,
+                "gt_views_sha256": "54fabf9c512945461eb8559be8282607cc2151d19380324bc4fd8ded47ab98d3",
+                "camera_hash": "88887748db54cba72ce1ace90331e7bc4d43dfc46de01f9fb60e1451f308d9ba"
+              },
+              "evaluated_at": "2026-12-23T15:38:10.092324+00:00",
+              "postprocess_batch": "reseg_20261215"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_e1c39b6cfb8375c54b",
+          "reconUrl": "./data/models/asset_0034979b12d2e76fd2.glb",
+          "reconKind": "ArchMVS Post-processed",
+          "metrics": {
+            "trial": "caitao_01/colmap/openmvs/frames_60",
+            "geometric": {
+              "CD_L2": 159.83985900878906,
+              "F-Score": 0.8458362803159102,
+              "NC": 0.9573556780815125
+            },
+            "texture": {
+              "psnr": 18.40115763346354,
+              "lpips": 0.13761508042613665,
+              "ssim": 0.7162053167819977,
+              "mask_overlap_iou": 0.9393184969310954,
+              "mask_intersection_coverage": 0.0494964599609375,
+              "mask_union_coverage": 0.05277811686197917
+            },
+            "texture_status": "success",
+            "alignment": {
+              "candidate_count": 133,
+              "score": -0.7607443192000594,
+              "source_overlap": 0.999,
+              "target_overlap": 0.822375,
+              "alignment_mode": "bounded Sim(3)",
+              "normalized_scale": 0.934458452008562,
+              "scale": 143.0160085542109,
+              "elapsed_seconds": 28.499974250793457,
+              "transformation": [
+                [
+                  10.813522487766575,
+                  -135.19106707892456,
+                  -45.38746320566884,
+                  83.04665175449881
+                ],
+                [
+                  57.906689868309456,
+                  -37.433665574464555,
+                  125.29610789219586,
+                  -143.21710937770376
+                ],
+                [
+                  -130.32061119669638,
+                  -27.850938341435498,
+                  51.90801704553541,
+                  515.463028981399
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "icp_with_scaling": true,
+              "alignment_point_count": 100000,
+              "aligned_predict_point_cloud": "Painted Pottery/caitao_01/colmap/openmvs/frames_60/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Painted Pottery/caitao_01/colmap/openmvs/frames_60/evaluation/aligned_gt_green.ply"
+            },
+            "configuration": {
+              "engine": "archmvs",
+              "entrypoint": "eval3d.evalmesh.EvalMesh.align_and_evaluate",
+              "autoAlignment": true,
+              "seed": 0,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "image_size": 256,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "mask_mode": "intersection",
+              "alignment_point_count": 100000,
+              "prediction": {
+                "path": "Painted Pottery/caitao_01/colmap/openmvs/frames_60/segment3d/sam2_artifact/artifact_mesh.ply",
+                "size": 39762426,
+                "mtime_ns": 1796637436735204600
+              },
+              "ground_truth": {
+                "path": "GT-Dataset/Painted Pottery/Painted Pottery1/1 groundtruth/Scan.obj",
+                "size": 39793521,
+                "mtime_ns": 1709033250000000000
+              },
+              "gt_source_case": "caitao_01",
+              "ground_truth_sha256": "c7fe19905deb6cc53dc6d926461089aafce7619fb9d76f60054c9fac8e6bce6f",
+              "sourceFiles": {
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "74104673e2ce6b7efca3c12e28292e594a4671d637b8246f1c6e5a9ff6479ba2",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb"
+              },
+              "batch_id": "caitao_gt_20261223_v1",
+              "gpu_uuid": "GPU-2b5a1ad1-e985-c5b1-c151-9fbbb54f3df7",
+              "device": "NVIDIA GeForce RTX 4090",
+              "elapsedSeconds": 50.476,
+              "view_rendering": {
+                "mode": "native exact raster, views batched, fresh shared GT per case",
+                "GT_cached": true,
+                "Source_batch": 4,
+                "Target_batch": 1,
+                "gt_views_sha256": "54fabf9c512945461eb8559be8282607cc2151d19380324bc4fd8ded47ab98d3",
+                "camera_hash": "88887748db54cba72ce1ace90331e7bc4d43dfc46de01f9fb60e1451f308d9ba"
+              },
+              "evaluated_at": "2026-12-23T15:38:08.987673+00:00"
+            }
+          },
+          "metricsSource": "Automatic Evaluation"
+        }
+      ]
+    }
+  ]
+}
