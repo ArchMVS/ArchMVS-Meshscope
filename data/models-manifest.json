@@ -120,7 +120,6 @@
     "asset_69f98e30ebce32df7a": "./data/models/asset_84d8ec80a257abe206.glb",
     "asset_15339be54729bca636": "./data/models/asset_84d8ec80a257abe206.glb",
     "asset_67bd1561dcf2857258": "./data/models/asset_84d8ec80a257abe206.glb",
-    "asset_5bbfaa1fb9e6765c1e": "./data/models/asset_5bbfaa1fb9e6765c1e.glb",
     "asset_2f8ecbf1944e241637": "./data/models/asset_c22ace49efd5bdea4d.glb",
     "asset_94d3f4c23cf64b3148": "./data/models/asset_c22ace49efd5bdea4d.glb",
     "asset_6d9db00d0a5c021ad6": "./data/models/asset_c22ace49efd5bdea4d.glb",
@@ -253,8 +252,6 @@
     "asset_f3c1c385058a60a046": "./data/models/asset_f740e047e82348a890.glb",
     "asset_0a6e4d8834bc2883ac": "./data/models/asset_f740e047e82348a890.glb",
     "asset_5fe403786b127c91ab": "./data/models/asset_f740e047e82348a890.glb",
-    "asset_9bf5d15f964c2c2b23": "./data/models/asset_9bf5d15f964c2c2b23.glb",
-    "asset_defb560f70abf07f70": "./data/models/asset_defb560f70abf07f70.glb",
     "asset_56e3c6d5943ffce2fd": "./data/models/asset_fde6f74b8c6e3832ca.glb",
     "asset_b89f154f7293c0620c": "./data/models/asset_fde6f74b8c6e3832ca.glb",
     "asset_fde6f74b8c6e3832ca": "./data/models/asset_fde6f74b8c6e3832ca.glb",
@@ -295,37 +292,40 @@
     "asset_c2389adcd0f770ddd1": "./data/models/asset_fde6f74b8c6e3832ca.glb",
     "asset_8c3d19e3bf65364852": "./data/models/asset_fde6f74b8c6e3832ca.glb",
     "asset_45751350c4f1802466": "./data/models/asset_fde6f74b8c6e3832ca.glb",
-    "asset_56f04cc57f0e353880": "./data/models/asset_56f04cc57f0e353880.glb",
-    "asset_0034979b12d2e76fd2": "./data/models/asset_0034979b12d2e76fd2.glb",
     "asset_2fa5b9690a33d04d09": "./data/models/asset_2fa5b9690a33d04d09.glb",
     "mesmesh_preview:asset_2fa5b9690a33d04d09": "./data/models/mesmesh_asset_2fa5b9690a33d04d09.glb",
     "asset_61bbb1f7c9b6872e6c": "./data/models/asset_61bbb1f7c9b6872e6c.glb",
     "asset_092b750054a461b686": "./data/models/asset_092b750054a461b686.glb",
     "asset_1e72e67c17d7e42d24": "./data/models/asset_1e72e67c17d7e42d24.glb",
     "asset_584121b0f533b55ec4": "./data/models/asset_584121b0f533b55ec4.glb",
-    "asset_e4d76fdf15bc857747": "./data/models/asset_e4d76fdf15bc857747.glb",
-    "asset_11af85d2a58f74deb4": "./data/models/asset_11af85d2a58f74deb4.glb",
     "asset_070c90f433a0bc74d1": "./data/models/asset_070c90f433a0bc74d1.glb",
     "asset_041b09cc28e6a5fa0f": "./data/models/asset_041b09cc28e6a5fa0f.glb",
     "asset_0caf87d35ace912132": "./data/models/asset_0caf87d35ace912132.glb",
-    "asset_2a4ca9a55f44398deb": "./data/models/asset_2a4ca9a55f44398deb.glb",
-    "asset_c73a97994c2aced747": "./data/models/asset_c73a97994c2aced747.glb"
+    "asset_7ecf3dfd1cc6fd05e4": "./data/models/asset_7ecf3dfd1cc6fd05e4.glb",
+    "asset_365796ad78cbed4060": "./data/models/asset_365796ad78cbed4060.glb",
+    "asset_f6bb41794a57fdffd7": "./data/models/asset_f6bb41794a57fdffd7.glb",
+    "asset_f7aae7dcd8433aa07f": "./data/models/asset_f7aae7dcd8433aa07f.glb",
+    "asset_64b282e77614921bd7": "./data/models/asset_64b282e77614921bd7.glb",
+    "asset_02be57158270f52067": "./data/models/asset_02be57158270f52067.glb",
+    "asset_b5e15577e544f20f0a": "./data/models/asset_b5e15577e544f20f0a.glb",
+    "asset_b66267e5b4137af3fd": "./data/models/asset_b66267e5b4137af3fd.glb",
+    "asset_2022bc63664f118290": "./data/models/asset_2022bc63664f118290.glb",
+    "asset_441c328f34e3887f33": "./data/models/asset_441c328f34e3887f33.glb",
+    "asset_50017af7dd3e540aa2": "./data/models/asset_50017af7dd3e540aa2.glb"
   },
   "corrections": {
     "a8c1f32a074548f1b581ea3fb361c781": "./data/models/corr_a8c1f32a074548f1b581ea3fb361c781.glb",
     "b3b60632575c4b25b28487f464b6a852": "./data/models/corr_b3b60632575c4b25b28487f464b6a852.glb",
     "32d9fb277b39429b8832e1c1684928ea": "./data/models/corr_32d9fb277b39429b8832e1c1684928ea.glb",
     "859bcc8157a84db4873a0d97297da782": "./data/models/corr_859bcc8157a84db4873a0d97297da782.glb",
-    "baf35a635d4b43abb07e364cc0091867": "./data/models/corr_baf35a635d4b43abb07e364cc0091867.glb",
-    "bd64046e82ca473db310b2357b7518d7": "./data/models/corr_bd64046e82ca473db310b2357b7518d7.glb",
-    "2cdf8f4eb7734b6fa983334978b5ab27": "./data/models/corr_2cdf8f4eb7734b6fa983334978b5ab27.glb",
-    "332cedf6360f4d63abe86c03d60de611": "./data/models/corr_332cedf6360f4d63abe86c03d60de611.glb",
-    "db599355b074473080863b61f086532c": "./data/models/corr_db599355b074473080863b61f086532c.glb",
     "e509a3d854df4edeb4d2d4bfa43274b9": "./data/models/corr_e509a3d854df4edeb4d2d4bfa43274b9.glb",
     "51a31ec4de9b49388655424e07793d5b": "./data/models/corr_51a31ec4de9b49388655424e07793d5b.glb",
     "72a67563f123426d8392c2c7a26251c7": "./data/models/corr_72a67563f123426d8392c2c7a26251c7.glb",
-    "2e0daa78777c4448983454c2a8f81fb6": "./data/models/corr_2e0daa78777c4448983454c2a8f81fb6.glb",
-    "2af5365c89b740979de904f93b8a785f": "./data/models/corr_2af5365c89b740979de904f93b8a785f.glb"
+    "925f0770bce444b896718a931e27faa8": "./data/models/corr_925f0770bce444b896718a931e27faa8.glb",
+    "f7549e29478b46699c99e44ceb2e7253": "./data/models/corr_f7549e29478b46699c99e44ceb2e7253.glb",
+    "66e042a5f4f741f481f5817ef0b350f8": "./data/models/corr_66e042a5f4f741f481f5817ef0b350f8.glb",
+    "dac6366a746644d7bd31c1306a9dfd40": "./data/models/corr_dac6366a746644d7bd31c1306a9dfd40.glb",
+    "b25a9086c9e94333963bbaa894091d54": "./data/models/corr_b25a9086c9e94333963bbaa894091d54.glb"
   },
   "featuredCases": [
     {
@@ -357,7 +357,7 @@
     {
       "case": "H455-6",
       "category": "Ding",
-      "frameCount": 20,
+      "frameCount": 100,
       "poseSource": "colmap",
       "methods": [
         "2dgs",
@@ -370,7 +370,7 @@
     {
       "case": "H316-1",
       "category": "Dou",
-      "frameCount": 60,
+      "frameCount": 100,
       "poseSource": "colmap",
       "methods": [
         "2dgs",
@@ -409,7 +409,7 @@
     {
       "case": "M49",
       "category": "Jar",
-      "frameCount": 40,
+      "frameCount": 100,
       "poseSource": "colmap",
       "methods": [
         "2dgs",
@@ -422,7 +422,7 @@
     {
       "case": "caitao_01",
       "category": "Painted Pottery",
-      "frameCount": 60,
+      "frameCount": 100,
       "poseSource": "colmap",
       "methods": [
         "2dgs",
