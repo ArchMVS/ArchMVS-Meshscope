@@ -74,7 +74,33 @@
         "aligned_gt_point_cloud": "Main Experiments/H149-3/colmap/2dgs/frames_100/evaluation/aligned_gt_green.ply"
       }
     },
-    "metricsSource": "Automatic Evaluation"
+    "metricsSource": "Automatic Evaluation",
+    "alignMatrix": [
+      [
+        -22.613129326446728,
+        -135.0502214623833,
+        -66.25001628505191,
+        259.5813661257758
+      ],
+      [
+        47.929697710049105,
+        57.03386532535296,
+        -132.6230103572348,
+        260.82878401686776
+      ],
+      [
+        142.58461015211714,
+        -40.590103248868076,
+        34.07422865975946,
+        589.0878194854561
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
   },
   "gallery": [
     {
@@ -91,6 +117,7 @@
           "groupId": "grp_4666edbf475f3092f9",
           "reconUrl": "./data/models/corr_a8c1f32a074548f1b581ea3fb361c781.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 71.23783874511719,
@@ -140,6 +167,7 @@
           "groupId": "grp_0504fd5bdb90d6de9a",
           "reconUrl": "./data/models/corr_b3b60632575c4b25b28487f464b6a852.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 267.1092529296875,
@@ -189,6 +217,7 @@
           "groupId": "grp_a7cf20c90170628693",
           "reconUrl": "./data/models/corr_32d9fb277b39429b8832e1c1684928ea.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 168.2284393310547,
@@ -238,6 +267,7 @@
           "groupId": "grp_aca716b06828379e62",
           "reconUrl": "./data/models/corr_859bcc8157a84db4873a0d97297da782.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 99.00697326660156,
@@ -284,61 +314,87 @@
       ]
     },
     {
-      "case": "H455-6",
+      "case": "H102-1",
       "category": "Ding",
       "poseSource": "colmap",
       "frameCount": 100,
-      "thumbnail": "./data/features60/thumbs/H455-6.webp",
-      "gtUrl": "./data/models/asset_e71f7be6234151eeb5.glb",
+      "thumbnail": "./data/features60/thumbs/H102-1.webp",
+      "gtUrl": "./data/models/asset_28447f15a4a23eef2b.glb",
       "methods": [
         {
           "method": "2dgs",
           "label": "2DGS",
-          "groupId": "grp_cfbff5fe60f0f6877d",
-          "reconUrl": "./data/models/asset_7ecf3dfd1cc6fd05e4.glb",
+          "groupId": "grp_421125b1b84ec15031",
+          "reconUrl": "./data/models/asset_fa2e6088911f269f59.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -63.75075321849738,
+              -147.81720625431356,
+              -26.93576782065144,
+              256.1207028445555
+            ],
+            [
+              23.611365322756008,
+              -38.75237068153552,
+              156.78130559158114,
+              -177.5258460079564
+            ],
+            [
+              -148.3845190055685,
+              57.340630364294505,
+              36.51995643145983,
+              417.23414772390777
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
-              "CD_L2": 94.50054931640625,
-              "F-Score": 0.6002611025514227,
-              "NC": 0.8398333787918091
+              "CD_L2": 49.80540466308594,
+              "F-Score": 0.849446098382982,
+              "NC": 0.9418077170848846
             },
             "texture": {
-              "psnr": 10.787538719177245,
-              "lpips": 0.25081457793712614,
-              "ssim": 0.4759809672832489,
-              "mask_overlap_iou": 0.9568841891265653,
-              "mask_intersection_coverage": 0.047989908854166666,
-              "mask_union_coverage": 0.05010172526041667
+              "psnr": 16.586105664571125,
+              "lpips": 0.13047872483730316,
+              "ssim": 0.7226450920104981,
+              "mask_overlap_iou": 0.9391627064306405,
+              "mask_intersection_coverage": 0.047368367513020836,
+              "mask_union_coverage": 0.0501556396484375
             },
             "texture_status": "success",
             "alignment": {
               "candidate_count": 133,
-              "score": -0.5188803863289895,
-              "source_overlap": 0.8741875,
-              "target_overlap": 0.7860625,
+              "score": -0.7821821313796047,
+              "source_overlap": 0.9675,
+              "target_overlap": 0.924,
               "alignment_mode": "bounded Sim(3)",
-              "normalized_scale": 0.9644439819445123,
-              "scale": 299.1970238845399,
-              "elapsed_seconds": 29.651636123657227,
+              "normalized_scale": 0.9804692763514564,
+              "scale": 163.21648381473088,
+              "elapsed_seconds": 27.045528888702393,
               "transformation": [
                 [
-                  103.01666890815898,
-                  65.88488123230603,
-                  -273.0670383869841,
-                  -75.74906319592723
+                  -63.75075321849738,
+                  -147.81720625431356,
+                  -26.93576782065144,
+                  256.1207028445555
                 ],
                 [
-                  -138.95717535141605,
-                  -240.81860681927992,
-                  -110.52674395521417,
-                  444.1689147245355
+                  23.611365322756008,
+                  -38.75237068153552,
+                  156.78130559158114,
+                  -177.5258460079564
                 ],
                 [
-                  -244.1256406991893,
-                  164.87704550964656,
-                  -52.31721053904028,
-                  323.6613487494004
+                  -148.3845190055685,
+                  57.340630364294505,
+                  36.51995643145983,
+                  417.23414772390777
                 ],
                 [
                   0.0,
@@ -349,8 +405,8 @@
               ],
               "icp_with_scaling": true,
               "alignment_point_count": 100000,
-              "aligned_predict_point_cloud": "Main Experiments/H455-6/colmap/2dgs/frames_100/evaluation/aligned_predict_red.ply",
-              "aligned_gt_point_cloud": "Main Experiments/H455-6/colmap/2dgs/frames_100/evaluation/aligned_gt_green.ply"
+              "aligned_predict_point_cloud": "Main Experiments/H102-1/colmap/2dgs/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H102-1/colmap/2dgs/frames_100/evaluation/aligned_gt_green.ply"
             }
           },
           "metricsSource": "Shared Reviewed Evaluation"
@@ -358,86 +414,23 @@
         {
           "method": "gsdf",
           "label": "GSDF",
-          "groupId": "grp_2d6b3b3e9de83542ad",
-          "reconUrl": "./data/models/asset_365796ad78cbed4060.glb",
-          "reconKind": "Shared Reviewed (ArchMVS)",
-          "metrics": {
-            "geometric": {
-              "CD_L2": 311.663818359375,
-              "F-Score": 0.24376346617851333,
-              "NC": 0.7580615878105164
-            },
-            "texture": {
-              "psnr": 6.038989623387654,
-              "lpips": 0.4786503473917643,
-              "ssim": 0.1901452605923017,
-              "mask_overlap_iou": 0.6659019764350079,
-              "mask_intersection_coverage": 0.03297220865885417,
-              "mask_union_coverage": 0.049601236979166664
-            },
-            "texture_status": "success",
-            "alignment": {
-              "candidate_count": 133,
-              "score": -0.05985706019193793,
-              "source_overlap": 0.71275,
-              "target_overlap": 0.483125,
-              "alignment_mode": "bounded Sim(3)",
-              "normalized_scale": 0.7658445882653756,
-              "scale": 242.63125460084885,
-              "elapsed_seconds": 31.525071144104004,
-              "transformation": [
-                [
-                  156.28576051258577,
-                  -62.33336054052627,
-                  174.81201026791686,
-                  135.57572946846568
-                ],
-                [
-                  -74.26639292569033,
-                  188.4376737246176,
-                  133.58769296699205,
-                  121.36255372662613
-                ],
-                [
-                  -170.0858302504675,
-                  -139.5554405752822,
-                  102.29865621321377,
-                  699.9028137914626
-                ],
-                [
-                  0.0,
-                  0.0,
-                  0.0,
-                  1.0
-                ]
-              ],
-              "icp_with_scaling": true,
-              "alignment_point_count": 100000,
-              "aligned_predict_point_cloud": "Main Experiments/H455-6/colmap/gsdf/frames_100/evaluation/aligned_predict_red.ply",
-              "aligned_gt_point_cloud": "Main Experiments/H455-6/colmap/gsdf/frames_100/evaluation/aligned_gt_green.ply"
-            }
-          },
-          "metricsSource": "Shared Reviewed Evaluation"
-        },
-        {
-          "method": "instant_angelo",
-          "label": "Instant-Angelo",
-          "groupId": "grp_77a8773f68b2648b5e",
-          "reconUrl": "./data/models/corr_925f0770bce444b896718a931e27faa8.glb",
+          "groupId": "grp_50a720da8c62c1d62f",
+          "reconUrl": "./data/models/corr_a93ba87d60f94c8ba6352ce2932145d7.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
-              "CD_L2": 280.88653564453125,
-              "F-Score": 0.28661703854966863,
-              "NC": 0.7397286891937256
+              "CD_L2": 154.8643035888672,
+              "F-Score": 0.3959732307872406,
+              "NC": 0.852872222661972
             },
             "texture": {
-              "psnr": 6.755214881896973,
-              "lpips": 0.4195990006128947,
-              "ssim": 0.22364877065022787,
-              "mask_overlap_iou": 0.8674870412679198,
-              "mask_intersection_coverage": 0.045618693033854164,
-              "mask_union_coverage": 0.05263570149739583
+              "psnr": 10.310956891377767,
+              "lpips": 0.2921008825302124,
+              "ssim": 0.3920268287261327,
+              "mask_overlap_iou": 0.9163980436711078,
+              "mask_intersection_coverage": 0.04722798665364583,
+              "mask_union_coverage": 0.0516143798828125
             },
             "texture_status": "success",
             "configuration": {
@@ -458,64 +451,224 @@
                 "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
                 "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
                 "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
-                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "utils/mesh_io.py": "77c3e12db03602e94e97d58c18883e68aefea1a3fa3aeb155db596b92745143f",
                 "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
               },
               "device": "NVIDIA RTX A6000",
-              "elapsedSeconds": 78.103,
-              "correctedMeshSha256": "931fff667d6eaf5407bd528c4b4423b445277fa559ee91f5716d014beccad418"
+              "elapsedSeconds": 63.297,
+              "correctedMeshSha256": "227371e99f74409ff542839f8309d3d458f040822dab9568e669d9daa8c59832"
             }
           },
           "metricsSource": "Shared Reviewed Correction"
         },
         {
-          "method": "openmvs",
-          "label": "OpenMVS",
-          "groupId": "grp_33b7413b2129bcc2b9",
-          "reconUrl": "./data/models/asset_f6bb41794a57fdffd7.glb",
+          "method": "instant_angelo",
+          "label": "Instant-Angelo",
+          "groupId": "grp_4246d3f624eda5a119",
+          "reconUrl": "./data/models/asset_de25448dd8c1321f61.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -193.1579744803988,
+              -381.0134357404098,
+              -70.48442369096792,
+              11.595074480026142
+            ],
+            [
+              59.99817991364447,
+              -107.21700096107308,
+              415.1554268163764,
+              138.25285890002283
+            ],
+            [
+              -382.80479438586514,
+              175.449627509814,
+              100.63405440003113,
+              330.91727050147165
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
-              "CD_L2": 168.656494140625,
-              "F-Score": 0.6346684980499852,
-              "NC": 0.8288156390190125
+              "CD_L2": 79.37432098388672,
+              "F-Score": 0.8157477309101119,
+              "NC": 0.9396971464157104
             },
             "texture": {
-              "psnr": 12.083101431528727,
-              "lpips": 0.18503522475560505,
-              "ssim": 0.5134657164414723,
-              "mask_overlap_iou": 0.9513490955139295,
-              "mask_intersection_coverage": 0.048018391927083334,
-              "mask_union_coverage": 0.05052897135416667
+              "psnr": 15.60067507425944,
+              "lpips": 0.17948666562636692,
+              "ssim": 0.6094376842180887,
+              "mask_overlap_iou": 0.9794648019908874,
+              "mask_intersection_coverage": 0.04922078450520833,
+              "mask_union_coverage": 0.050191243489583336
+            },
+            "texture_status": "success",
+            "configuration": {
+              "engine": "archmvs",
+              "pose": "reviewed-fixed",
+              "autoAlignment": false,
+              "samples": 30000,
+              "f_threshold": 2,
+              "num_cameras": 15,
+              "raster_bin_size": 0,
+              "max_faces_per_bin": null,
+              "image_size": 256,
+              "mask_mode": "intersection",
+              "seed": 0,
+              "sourceFiles": {
+                "eval3d/eval_geo.py": "162c31feb09bbc0dfc03568bfaa0a5528ff95f3b696607d77379c23ad71a859e",
+                "eval3d/eval_texture.py": "d109403817fafa5f4264e13fe5053689d17eb7dc2844f4a22cb15544f1208e20",
+                "eval3d/evalmesh.py": "e7d0fc8c683827bfa94f623fb79feb63caf6528e5b9333a89ef77ce3337c2dd3",
+                "eval3d/meshalign.py": "a0ff17d3ef20af2b2340b76a6874abaabf3ae778293b7e1575c1cfa5913c5892",
+                "main.py": "727e1c215c2f2c025d1cd310ec99640832fd6341a089ae6c5c48e6fad4ab96fb",
+                "utils/mesh_io.py": "d0d0c58b62a4272fc805af495dceca7b3fc747af17bf32f653d63f85c17405bb",
+                "config/eval/default.yaml": "76ff61340bd701d116c3f047a5e35fbff48747713c97b35cad98d82ddf2511e3"
+              },
+              "device": "NVIDIA RTX A6000",
+              "elapsedSeconds": 58.281,
+              "batch_id": "meshscope_eval_20261215",
+              "groupId": "grp_4246d3f624eda5a119",
+              "sourceVersion": "2acbe1166aaa819268953b1cb38d5914f7daf991fffc86316faac5afe01cfaf8",
+              "gpu_uuid": "GPU-8a8706d2-0ee4-ab7a-23d4-6f7ff16b532b",
+              "evaluationKind": "missing_relabel",
+              "reviewedTransformation": [
+                [
+                  -193.1579744803988,
+                  -381.0134357404098,
+                  -70.48442369096792,
+                  11.595074480026142
+                ],
+                [
+                  59.99817991364447,
+                  -107.21700096107308,
+                  415.1554268163764,
+                  138.25285890002283
+                ],
+                [
+                  -382.80479438586514,
+                  175.449627509814,
+                  100.63405440003113,
+                  330.91727050147165
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "alignment": {
+              "transformation": [
+                [
+                  -193.1579744803988,
+                  -381.0134357404098,
+                  -70.48442369096792,
+                  11.595074480026142
+                ],
+                [
+                  59.99817991364447,
+                  -107.21700096107308,
+                  415.1554268163764,
+                  138.25285890002283
+                ],
+                [
+                  -382.80479438586514,
+                  175.449627509814,
+                  100.63405440003113,
+                  330.91727050147165
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "mode": "reviewed-fixed"
+            }
+          },
+          "metricsSource": "Shared Reviewed Evaluation"
+        },
+        {
+          "method": "openmvs",
+          "label": "OpenMVS",
+          "groupId": "grp_bd12ec8c28b7eba527",
+          "reconUrl": "./data/models/asset_7e13f4786d7d716571.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -55.88563528629788,
+              -144.27836451470316,
+              -68.44452371961215,
+              252.28202554814854
+            ],
+            [
+              -86.83190875659861,
+              -33.40250359185962,
+              141.3102823614658,
+              -170.53791612454106
+            ],
+            [
+              -134.01909907146955,
+              81.80543877000802,
+              -63.014718894190906,
+              415.29577430720667
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "metrics": {
+            "geometric": {
+              "CD_L2": 39.34391784667969,
+              "F-Score": 0.8597408162733531,
+              "NC": 0.9455598890781403
+            },
+            "texture": {
+              "psnr": 15.91890360514323,
+              "lpips": 0.11304351265231768,
+              "ssim": 0.7427629391352336,
+              "mask_overlap_iou": 0.9100890182390803,
+              "mask_intersection_coverage": 0.046051025390625,
+              "mask_union_coverage": 0.050262451171875
             },
             "texture_status": "success",
             "alignment": {
               "candidate_count": 133,
-              "score": -0.6557619262491802,
-              "source_overlap": 0.9920625,
-              "target_overlap": 0.761375,
+              "score": -0.8254172189265315,
+              "source_overlap": 0.9999375,
+              "target_overlap": 0.9255625,
               "alignment_mode": "bounded Sim(3)",
-              "normalized_scale": 0.9588345740391426,
-              "scale": 300.63003730654543,
-              "elapsed_seconds": 24.981122255325317,
+              "normalized_scale": 0.9975312254467091,
+              "scale": 169.18659381167163,
+              "elapsed_seconds": 22.83787727355957,
               "transformation": [
                 [
-                  175.64524567844444,
-                  54.899339593251675,
-                  -237.72511334252735,
-                  -81.82726443872886
+                  -55.88563528629788,
+                  -144.27836451470316,
+                  -68.44452371961215,
+                  252.28202554814854
                 ],
                 [
-                  -129.52865804510694,
-                  -227.2496143080057,
-                  -148.18353104455537,
-                  428.3987980058343
+                  -86.83190875659861,
+                  -33.40250359185962,
+                  141.3102823614658,
+                  -170.53791612454106
                 ],
                 [
-                  -206.75950702815732,
-                  189.0028958508952,
-                  -109.11842623674396,
-                  290.0739745260149
+                  -134.01909907146955,
+                  81.80543877000802,
+                  -63.014718894190906,
+                  415.29577430720667
                 ],
                 [
                   0.0,
@@ -526,8 +679,8 @@
               ],
               "icp_with_scaling": true,
               "alignment_point_count": 100000,
-              "aligned_predict_point_cloud": "Main Experiments/H455-6/colmap/openmvs/source_9/frames_100/evaluation/aligned_predict_red.ply",
-              "aligned_gt_point_cloud": "Main Experiments/H455-6/colmap/openmvs/source_9/frames_100/evaluation/aligned_gt_green.ply"
+              "aligned_predict_point_cloud": "Main Experiments/H102-1/colmap/openmvs/source_7/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H102-1/colmap/openmvs/source_7/frames_100/evaluation/aligned_gt_green.ply"
             }
           },
           "metricsSource": "Shared Reviewed Evaluation"
@@ -548,6 +701,32 @@
           "groupId": "grp_e396e98a159e7f2b65",
           "reconUrl": "./data/models/asset_f7aae7dcd8433aa07f.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              3.9130388563676943,
+              -226.23748868257178,
+              -65.71799695319916,
+              351.3995913632368
+            ],
+            [
+              223.23411765205336,
+              -17.444897203555513,
+              73.34693285813572,
+              -49.31231081261489
+            ],
+            [
+              -75.29133499312516,
+              -63.48104093498734,
+              214.05359281916407,
+              405.79760175032527
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 9.952966690063477,
@@ -612,6 +791,32 @@
           "groupId": "grp_34dc0b70453a9731fc",
           "reconUrl": "./data/models/asset_64b282e77614921bd7.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              2.294053897111622,
+              -208.91949652947585,
+              -65.5575744439762,
+              -12.218981505874986
+            ],
+            [
+              187.4124800628828,
+              -32.03029860344089,
+              108.63257600021907,
+              340.9874315971368
+            ],
+            [
+              -113.23300717452611,
+              -57.246119708105745,
+              178.47011555151045,
+              817.5305170867074
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 29.037616729736328,
@@ -676,6 +881,7 @@
           "groupId": "grp_1b6a8d66de26d9ff80",
           "reconUrl": "./data/models/corr_f7549e29478b46699c99e44ceb2e7253.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 1267.4156494140625,
@@ -725,6 +931,7 @@
           "groupId": "grp_7826a1e752019870e2",
           "reconUrl": "./data/models/corr_66e042a5f4f741f481f5817ef0b350f8.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 17.22572135925293,
@@ -784,6 +991,32 @@
           "groupId": "grp_7bd286d5be0ee5b3b8",
           "reconUrl": "./data/models/asset_070c90f433a0bc74d1.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -33.07997918701226,
+              -241.47203878027707,
+              -162.19246110176115,
+              557.0377545703502
+            ],
+            [
+              -165.5644496456287,
+              -118.5875472680157,
+              210.32078266414797,
+              191.51503020210447
+            ],
+            [
+              -239.17264259210341,
+              115.48884402493323,
+              -123.15924210247852,
+              445.4578410784199
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 35.85316848754883,
@@ -848,6 +1081,32 @@
           "groupId": "grp_4ef1e0470b8f545bf6",
           "reconUrl": "./data/models/asset_54dbab435edcc574dd.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -33.21826222978774,
+              -237.36963686146223,
+              -159.8799611123432,
+              116.45664056160435
+            ],
+            [
+              -161.99005089776233,
+              -117.094093715607,
+              207.50324344851967,
+              120.0833460010291
+            ],
+            [
+              -235.93467290580085,
+              113.81576396866605,
+              -119.95916558418364,
+              442.23022687028686
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 119.41130828857422,
@@ -912,6 +1171,7 @@
           "groupId": "grp_9245a9f83b2ef9d629",
           "reconUrl": "./data/models/corr_e509a3d854df4edeb4d2d4bfa43274b9.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 74.19294738769531,
@@ -961,6 +1221,7 @@
           "groupId": "grp_2cfa3c2cc2e02ca203",
           "reconUrl": "./data/models/corr_51a31ec4de9b49388655424e07793d5b.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 49.18732452392578,
@@ -1020,6 +1281,32 @@
           "groupId": "grp_ec69669173e87aa7d3",
           "reconUrl": "./data/models/asset_041b09cc28e6a5fa0f.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              7.932684007603718,
+              -151.15520956953807,
+              220.07758877637136,
+              188.16103781911426
+            ],
+            [
+              238.59599787139035,
+              -94.78801285648274,
+              -73.70313667457519,
+              207.34987619402293
+            ],
+            [
+              119.80814772538132,
+              198.77702376257116,
+              132.20693060465618,
+              50.472995238319584
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 24.38650894165039,
@@ -1084,6 +1371,32 @@
           "groupId": "grp_cd9d196c9c1895b057",
           "reconUrl": "./data/models/asset_f65ece43d9bc0682cc.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -14.61458103489295,
+              -144.41770250498791,
+              213.4748206650293,
+              230.18904833183896
+            ],
+            [
+              231.2969841646397,
+              -101.6816163296188,
+              -52.95386530318206,
+              -110.45223916206257
+            ],
+            [
+              113.7087374440723,
+              188.27090571139226,
+              135.15157019101417,
+              453.0134507554032
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 63.49827194213867,
@@ -1148,6 +1461,7 @@
           "groupId": "grp_5a905f56bc26a194ec",
           "reconUrl": "./data/models/corr_72a67563f123426d8392c2c7a26251c7.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 81.12567901611328,
@@ -1197,6 +1511,32 @@
           "groupId": "grp_c46ce9500ebc071908",
           "reconUrl": "./data/models/asset_0caf87d35ace912132.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -3.1801000398285586,
+              -150.06280153928913,
+              219.78216941525702,
+              190.31922172987942
+            ],
+            [
+              236.48062265406296,
+              -102.40926712057784,
+              -66.50125225838312,
+              181.68674330060253
+            ],
+            [
+              122.06539848722092,
+              194.49076337185267,
+              134.56054730176493,
+              40.66060185178577
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 54.656517028808594,
@@ -1271,6 +1611,32 @@
           "groupId": "grp_28cdc68b1870a955ac",
           "reconUrl": "./data/models/asset_02be57158270f52067.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -105.84428447607137,
+              -124.94575978434489,
+              248.91658861614727,
+              45.78966519412509
+            ],
+            [
+              158.76890237568784,
+              -245.8498392513182,
+              -55.89468410465936,
+              308.2562187243837
+            ],
+            [
+              228.83038831153272,
+              112.78447226747579,
+              153.91634004607536,
+              341.2428953414877
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 12.924616813659668,
@@ -1335,6 +1701,32 @@
           "groupId": "grp_4315892739b89a0551",
           "reconUrl": "./data/models/asset_b5e15577e544f20f0a.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -101.3330688334006,
+              -120.64420298901005,
+              248.93626921196653,
+              92.26761734131861
+            ],
+            [
+              162.7598212928106,
+              -240.37044012738033,
+              -50.23915573451542,
+              20.944845777621257
+            ],
+            [
+              223.68176147543707,
+              120.24852797989242,
+              149.3299761773563,
+              518.3226648567493
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "geometric": {
               "CD_L2": 37.55414581298828,
@@ -1399,6 +1791,7 @@
           "groupId": "grp_5317034d77ad6c9a49",
           "reconUrl": "./data/models/corr_dac6366a746644d7bd31c1306a9dfd40.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 26.403186798095703,
@@ -1448,6 +1841,7 @@
           "groupId": "grp_7818533f335a15a287",
           "reconUrl": "./data/models/corr_b25a9086c9e94333963bbaa894091d54.glb",
           "reconKind": "Shared Reviewed Correction",
+          "alignMatrix": null,
           "metrics": {
             "geometric": {
               "CD_L2": 23.403732299804688,
@@ -1507,6 +1901,32 @@
           "groupId": "grp_8bd84fbbe1245d9fac",
           "reconUrl": "./data/models/asset_b66267e5b4137af3fd.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              7.145531474073573,
+              -136.09672921479992,
+              -43.539198099487805,
+              84.19888600797955
+            ],
+            [
+              59.142810277274485,
+              -36.86732898537626,
+              124.94786168698654,
+              -142.10284170831272
+            ],
+            [
+              -130.0773211079446,
+              -24.23882102490663,
+              54.41884033001072,
+              514.9124000846965
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "trial": "caitao_01/colmap/2dgs/frames_100",
             "geometric": {
@@ -1620,6 +2040,32 @@
           "groupId": "grp_95439e9c919787e9b3",
           "reconUrl": "./data/models/asset_2022bc63664f118290.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              6.985133824314717,
+              -135.29041784325344,
+              -43.537954618218905,
+              -34.05663980758629
+            ],
+            [
+              62.74641075709781,
+              -36.17661309320078,
+              122.48258386109686,
+              20.813556275246132
+            ],
+            [
+              -127.52230624342599,
+              -25.21107399510246,
+              57.88182707426792,
+              533.9611748606475
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "trial": "caitao_01/colmap/gsdf/frames_100",
             "geometric": {
@@ -1733,6 +2179,32 @@
           "groupId": "grp_f835f9ec648663285c",
           "reconUrl": "./data/models/asset_441c328f34e3887f33.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              -19.584625363980166,
+              -21.152256901924677,
+              302.6470417849766,
+              -15.928218710363922
+            ],
+            [
+              273.6387844660073,
+              -132.19801583344116,
+              8.46803811751296,
+              -127.92306758097982
+            ],
+            [
+              131.01322646668567,
+              272.9514133715909,
+              27.5548154254919,
+              485.7922949252671
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "trial": "caitao_01/colmap/instant_angelo/frames_100",
             "geometric": {
@@ -1847,6 +2319,32 @@
           "groupId": "grp_84756c2a602c6e9fb4",
           "reconUrl": "./data/models/asset_50017af7dd3e540aa2.glb",
           "reconKind": "Shared Reviewed (ArchMVS)",
+          "alignMatrix": [
+            [
+              7.084808740734293,
+              -135.1986081898837,
+              -42.74344698889723,
+              82.57091454502687
+            ],
+            [
+              58.73002454119984,
+              -36.15522156756952,
+              124.09449868006864,
+              -141.3714953835829
+            ],
+            [
+              -129.05987034847314,
+              -23.87460426447802,
+              54.124057208576154,
+              514.6475630064419
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
           "metrics": {
             "trial": "caitao_01/colmap/openmvs/frames_100",
             "geometric": {

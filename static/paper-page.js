@@ -111,6 +111,11 @@ class SimpleMeshViewer {
       for (let i = 0; i < list.length; i++) {
         const gltf = await loader.loadAsync(list[i]);
         if (token !== this.loadToken) return false;
+        if (options.alignMatrix && i === 0) {
+          const mat = new THREE.Matrix4().set(...options.alignMatrix.flat());
+          gltf.scene.applyMatrix4(mat);
+          gltf.scene.updateMatrixWorld(true);
+        }
         const tint = options.tintColors?.[i];
         gltf.scene.traverse((child) => {
           if (child.isMesh || child.isPoints) {
@@ -511,16 +516,21 @@ async function initHeroSection(catalog) {
       ]);
       renderMeasurementsUI();
     } else if (mode === "gt") {
-      syncOn = false;
-      $("#h149-sync").classList.remove("active");
-      $("#h149-left-tag").textContent = "ARCHMVS POST-PROCESSED";
+      syncOn = true;
+      $("#h149-sync").classList.add("active");
+      $("#h149-left-tag").textContent = "ARCHMVS POST-PROCESSED · GT-ALIGNED";
       $("#h149-left-title").textContent = "ArchMVS Segmented Artifact (2DGS · 100F)";
       $("#h149-right-tag").textContent = "GROUND TRUTH";
       $("#h149-right-title").textContent = "Laser-Scanned Ground Truth (H1493.ply)";
       await Promise.all([
-        leftV.load(hero.models.post, { message: "Loading ArchMVS mesh..." }),
+        leftV.load(hero.models.post, { alignMatrix: hero.alignMatrix, message: "Loading GT-aligned ArchMVS mesh..." }),
         rightV.load(hero.models.gt, { message: "Loading Ground Truth scan..." }),
       ]);
+      if (leftV.model && rightV.model) {
+        const gtBox = new THREE.Box3().setFromObject(rightV.model);
+        leftV.fitObject(gtBox);
+        rightV.fitObject(gtBox);
+      }
       redrawOverlays();
     } else {
       syncOn = true;
@@ -551,6 +561,8 @@ function initGallerySection(catalog) {
   let rightV = null;
   let loadedGtUrl = null;
   let initialized = false;
+  let galSync = true;
+  let galSyncGuard = false;
 
   const renderCards = () => {
     $("#gallery-cards").innerHTML = gallery.map((c) => `
@@ -588,6 +600,19 @@ function initGallerySection(catalog) {
     initialized = true;
     leftV = new SimpleMeshViewer("gal-vp-left", 0xc9f46b);
     rightV = new SimpleMeshViewer("gal-vp-right", 0xffad6b);
+    const syncPair = (src, dst) => {
+      if (!galSync || galSyncGuard || !dst.model) return;
+      galSyncGuard = true;
+      dst.copyCameraFrom(src);
+      galSyncGuard = false;
+    };
+    leftV.onCameraChange = () => syncPair(leftV, rightV);
+    rightV.onCameraChange = () => syncPair(rightV, leftV);
+    $("#gal-sync")?.addEventListener("click", (e) => {
+      galSync = !galSync;
+      e.currentTarget.classList.toggle("active", galSync);
+      if (galSync && leftV.model && rightV.model) syncPair(rightV, leftV);
+    });
     $("#gal-left-wire").addEventListener("click", (e) => { e.currentTarget.classList.toggle("active"); leftV.setWireframe(e.currentTarget.classList.contains("active")); });
     $("#gal-right-wire").addEventListener("click", (e) => { e.currentTarget.classList.toggle("active"); rightV.setWireframe(e.currentTarget.classList.contains("active")); });
     $("#gal-left-reset").addEventListener("click", () => leftV.reset());
@@ -596,16 +621,30 @@ function initGallerySection(catalog) {
 
   const loadActivePair = async () => {
     ensureViewers();
-    $("#gal-left-tag").textContent = `${activeMethod.label.toUpperCase()} · ${activeCase.frameCount} FRAMES`;
+    $("#gal-left-tag").textContent = `${activeMethod.label.toUpperCase()} · ${activeCase.frameCount} FRAMES · GT-ALIGNED`;
     $("#gal-left-title").textContent = `${activeCase.case} · ${activeMethod.reconKind}`;
     $("#gal-right-title").textContent = `${activeCase.case} · Ground Truth (${activeCase.category})`;
     renderMetricsStrip($("#gal-metrics"), activeMethod.metrics, activeMethod.metricsSource, `${activeCase.case}_${activeMethod.method}_${activeCase.frameCount}F_metrics.json`);
-    const tasks = [leftV.load(activeMethod.reconUrl, { message: `Loading ${activeCase.case} (${activeMethod.label})...` })];
-    if (loadedGtUrl !== activeCase.gtUrl) {
+    const needGt = loadedGtUrl !== activeCase.gtUrl;
+    const tasks = [
+      leftV.load(activeMethod.reconUrl, {
+        alignMatrix: activeMethod.alignMatrix,
+        message: `Loading ${activeCase.case} (${activeMethod.label})...`,
+      }),
+    ];
+    if (needGt) {
       loadedGtUrl = activeCase.gtUrl;
       tasks.push(rightV.load(activeCase.gtUrl, { message: `Loading ${activeCase.case} Ground Truth...` }));
     }
     await Promise.all(tasks);
+    if (leftV.model && rightV.model) {
+      const gtBox = new THREE.Box3().setFromObject(rightV.model);
+      galSyncGuard = true;
+      leftV.fitObject(gtBox);
+      if (needGt) rightV.fitObject(gtBox);
+      else leftV.copyCameraFrom(rightV);
+      galSyncGuard = false;
+    }
   };
 
   renderCards();
