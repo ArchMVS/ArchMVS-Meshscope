@@ -995,7 +995,7 @@ async function initFeaturesSection() {
 
 /* ---------- Boot ---------- */
 async function boot() {
-  const catalog = await fetch("./data/showcase-catalog.json").then((r) => r.json());
+  const catalog = await fetch("./data/showcase-catalog.json?v=paper-v3", { cache: "no-cache" }).then((r) => r.json());
   initGallerySection(catalog);
   await Promise.all([
     initHeroSection(catalog),
