@@ -677,6 +677,7 @@ async function initEvalSection() {
   let scope = "shared";
   let cohort = "balanced";
   let methodId = null;
+  let tableController = null;
 
   const catColor = (catId, cats) => PALETTE[Math.max(0, cats.findIndex((c) => c.id === catId)) % PALETTE.length];
   const segments = (pts) => pts.reduce((acc, p) => {
@@ -758,6 +759,7 @@ async function initEvalSection() {
     scope = b.dataset.evalScope;
     $$("[data-eval-scope]").forEach((x) => x.classList.toggle("active", x === b));
     render();
+    tableController?.setScope(scope);
   }));
   $$("[data-eval-cohort]").forEach((b) => b.addEventListener("click", () => {
     cohort = b.dataset.evalCohort;
@@ -765,6 +767,186 @@ async function initEvalSection() {
     render();
   }));
   await render();
+  tableController = await initEvalTable(scope);
+}
+
+/* ---------- Section 3B: Embedded Searchable Evaluation Table ---------- */
+async function initEvalTable(initialScope = "shared") {
+  const raw = await fetch("./data/eval-table.json?v=paper-v4", { cache: "no-cache" }).then((r) => r.json());
+  const allRows = raw.rows || [];
+  let scope = initialScope;
+  let catFilter = "";
+  let sortKey = "case";
+  let sortDir = 1;
+  let page = 0;
+  let filtered = [];
+
+  const METHOD_DISPLAY = { "2dgs": "2DGS", gsdf: "GSDF", instant_angelo: "Instant-Angelo", openmvs: "OpenMVS" };
+  const cols = [
+    ["case", "Artifact"],
+    ["cat", "Category"],
+    ["pose", "Camera"],
+    ["method", "Backend"],
+    ["frames", "Frames"],
+    ["cd", "Chamfer-L2 ↓"],
+    ["f", "F-score ↑"],
+    ["nc", "Normal Cons. ↑"],
+    ["psnr", "PSNR ↑"],
+    ["ssim", "SSIM ↑"],
+    ["lpips", "LPIPS ↓"],
+    ["iou", "Mask IoU ↑"],
+    ["tags", "Tags"],
+  ];
+  const metricCols = new Set(["cd", "f", "nc", "psnr", "ssim", "lpips", "iou"]);
+  const lowerBetter = new Set(["cd", "lpips"]);
+
+  $("#et-cols").innerHTML = cols.map(([k, l]) => `<th><button type="button" data-etsort="${k}">${esc(l)}</button></th>`).join("");
+  $$("[data-etsort]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.etsort;
+    if (k === "tags") return;
+    sortDir = sortKey === k ? -sortDir : (metricCols.has(k) && !lowerBetter.has(k) ? -1 : 1);
+    sortKey = k;
+    page = 0;
+    draw();
+  }));
+
+  const rowMetrics = (r) => (scope === "original" ? r.original : r.shared) || {};
+  const isOutlier = (r) => (scope === "original" ? r.outOrig : r.outShared);
+  const medianOf = (arr) => {
+    const nums = arr.filter((v) => typeof v === "number" && Number.isFinite(v)).sort((a, b) => a - b);
+    if (!nums.length) return null;
+    const mid = Math.floor(nums.length / 2);
+    return nums.length % 2 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+  };
+  const fmtM = (v, k) => {
+    if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+    if (k === "cd" || k === "psnr") return v.toFixed(2);
+    return v.toFixed(4);
+  };
+
+  const applyFilter = () => {
+    const qTokens = $("#et-search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const fPose = $("#et-pose").value;
+    const fMeth = $("#et-method").value;
+    const fFrames = $("#et-frames").value;
+    const fTag = $("#et-tag").value;
+
+    filtered = allRows.filter((r) => {
+      if (catFilter && r.cat !== catFilter) return false;
+      if (fPose && r.pose !== fPose) return false;
+      if (fMeth && r.method !== fMeth) return false;
+      if (fFrames && String(r.frames) !== fFrames) return false;
+      const out = isOutlier(r);
+      if (fTag === "normal" && out) return false;
+      if (fTag === "outlier" && !out) return false;
+      if (fTag === "featured3d" && !r.tags.includes("featured3d")) return false;
+      if (fTag === "corrected" && !r.tags.includes("corrected")) return false;
+      if (qTokens.length) {
+        const hay = `${r.case} ${r.cat} ${r.pose} ${r.method} ${METHOD_DISPLAY[r.method] || ""} ${r.frames} ${r.frames}f ${out ? "outlier flagged" : "normal"} ${r.tags.join(" ")}`.toLowerCase();
+        if (!qTokens.every((t) => hay.includes(t))) return false;
+      }
+      return true;
+    });
+
+    // Live median summary strip for current filtered slice
+    const ms = filtered.map(rowMetrics);
+    const meds = [
+      ["Chamfer-L2", medianOf(ms.map((m) => m.cd)), "cd"],
+      ["F-score", medianOf(ms.map((m) => m.f)), "f"],
+      ["Normal Cons.", medianOf(ms.map((m) => m.nc)), "nc"],
+      ["PSNR", medianOf(ms.map((m) => m.psnr)), "psnr"],
+      ["SSIM", medianOf(ms.map((m) => m.ssim)), "ssim"],
+      ["LPIPS", medianOf(ms.map((m) => m.lpips)), "lpips"],
+    ];
+    $("#et-summary").innerHTML = `
+      <span>Matched <strong>${filtered.length.toLocaleString("en-US")}</strong> / ${allRows.length.toLocaleString("en-US")} runs (${scope === "shared" ? "Reviewed Shared" : "Original Auto"}) · Slice Medians:</span>
+      ${meds.map(([label, val, k]) => `<span class="et-med">${label}<strong>${fmtM(val, k)}</strong></span>`).join("")}
+    `;
+    page = 0;
+    draw();
+  };
+
+  const draw = () => {
+    const getVal = (r, k) => (metricCols.has(k) ? rowMetrics(r)[k] : r[k]);
+    const sorted = [...filtered].sort((a, b) => {
+      const x = getVal(a, sortKey), y = getVal(b, sortKey);
+      if (x == null || y == null) return (x == null) - (y == null);
+      return sortDir * (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true }));
+    });
+    const perPage = Number($("#et-perpage").value) || 50;
+    const totalPages = Math.max(1, Math.ceil(sorted.length / perPage));
+    page = Math.min(totalPages - 1, Math.max(0, page));
+    $("#et-page-label").textContent = `Page ${page + 1} / ${totalPages} · ${sorted.length.toLocaleString("en-US")} matching rows`;
+    $("#et-prev").disabled = page <= 0;
+    $("#et-next").disabled = page >= totalPages - 1;
+
+    const slice = sorted.slice(page * perPage, (page + 1) * perPage);
+    $("#et-tbody").innerHTML = slice.length
+      ? slice.map((r) => {
+          const m = rowMetrics(r);
+          const out = isOutlier(r);
+          const tagHtml = [
+            r.tags.includes("featured3d") ? `<span class="tag-pill">3D</span>` : "",
+            r.tags.includes("corrected") && scope === "shared" ? `<span class="tag-pill lime">Revised</span>` : "",
+            out ? `<span class="tag-pill warn">Flagged</span>` : "",
+          ].filter(Boolean).join("") || `<span class="badge-dim">—</span>`;
+          return `<tr>
+            <td><strong>${esc(r.case)}</strong></td>
+            <td><span class="tag-pill cat">${esc(r.cat)}</span></td>
+            <td>${esc(r.pose.toUpperCase())}</td>
+            <td>${esc(METHOD_DISPLAY[r.method] || r.method)}</td>
+            <td>${r.frames}</td>
+            <td>${fmtM(m.cd, "cd")}</td>
+            <td>${fmtM(m.f, "f")}</td>
+            <td>${fmtM(m.nc, "nc")}</td>
+            <td>${fmtM(m.psnr, "psnr")}</td>
+            <td>${fmtM(m.ssim, "ssim")}</td>
+            <td>${fmtM(m.lpips, "lpips")}</td>
+            <td>${fmtM(m.iou, "iou")}</td>
+            <td>${tagHtml}</td>
+          </tr>`;
+        }).join("")
+      : `<tr><td colspan="13" style="text-align:center;padding:24px;color:var(--muted)">No matching records. Try clearing filters or search keywords.</td></tr>`;
+  };
+
+  $$("[data-et-cat]").forEach((b) => b.addEventListener("click", () => {
+    catFilter = b.dataset.etCat;
+    $$("[data-et-cat]").forEach((x) => x.classList.toggle("active", x === b));
+    applyFilter();
+  }));
+  ["#et-pose", "#et-method", "#et-frames", "#et-tag", "#et-perpage"].forEach((id) => $(id).addEventListener("change", applyFilter));
+  $("#et-search").addEventListener("input", applyFilter);
+  $("#et-prev").addEventListener("click", () => { page--; draw(); });
+  $("#et-next").addEventListener("click", () => { page++; draw(); });
+  $("#et-reset").addEventListener("click", () => {
+    catFilter = "";
+    $$("[data-et-cat]").forEach((x) => x.classList.toggle("active", x.dataset.etCat === ""));
+    $("#et-search").value = "";
+    $("#et-pose").value = "";
+    $("#et-method").value = "";
+    $("#et-frames").value = "";
+    $("#et-tag").value = "";
+    applyFilter();
+  });
+  $("#et-csv").addEventListener("click", () => {
+    const hdr = ["case", "category", "camera", "backend", "frames", "scope", "CD_L2", "F_Score", "NC", "PSNR", "SSIM", "LPIPS", "Mask_IoU", "flagged_outlier", "tags"];
+    const lines = [hdr.join(","), ...filtered.map((r) => {
+      const m = rowMetrics(r);
+      return [r.case, `"${r.cat}"`, r.pose, r.method, r.frames, scope, m.cd ?? "", m.f ?? "", m.nc ?? "", m.psnr ?? "", m.ssim ?? "", m.lpips ?? "", m.iou ?? "", isOutlier(r), `"${r.tags.join(";")}"`].join(",");
+    })];
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = `archmvs_eval_${scope}_filtered.csv`;
+    a.click();
+  });
+
+  applyFilter();
+  return {
+    setScope(next) {
+      scope = next;
+      applyFilter();
+    },
+  };
 }
 
 /* ---------- Section 4: Novel View Synthesis (All 54 Cases · 1,330 Completed) ---------- */

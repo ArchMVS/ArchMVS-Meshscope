@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#060d14" />
     <title>ArchMVS · MeshScope Interactive Benchmark &amp; 3D Observatory</title>
-    <link rel="stylesheet" href="./static/paper-page.css?v=paper-v1" />
+    <link rel="stylesheet" href="./static/paper-page.css?v=paper-v4" />
     <script type="importmap">
       {
         "imports": {
@@ -233,6 +233,83 @@
         </div>
 
         <div id="eval-charts" class="chart-grid"></div>
+
+        <!-- Embedded Searchable Quantitative Results Table -->
+        <div id="eval-table-card" class="panel eval-table-card">
+          <div class="toolbar-row">
+            <div>
+              <div class="eyebrow">FULL QUANTITATIVE TABLE · ALL 2,159 EVALUATIONS</div>
+              <h3 style="margin:2px 0 0;font-size:1.08rem">Search &amp; Filter by Category, Method, Frame Count, or Quality Tag</h3>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button type="button" id="et-reset" class="btn compact">Reset Filters</button>
+              <button type="button" id="et-csv" class="btn compact">Download Filtered CSV ↓</button>
+            </div>
+          </div>
+
+          <div id="et-cat-pills" class="pill-group" role="tablist" aria-label="Filter by artifact category">
+            <button type="button" class="pill active" data-et-cat="">All Categories</button>
+            <button type="button" class="pill" data-et-cat="Ding">Ding</button>
+            <button type="button" class="pill" data-et-cat="Dou">Dou</button>
+            <button type="button" class="pill" data-et-cat="Gui">Gui</button>
+            <button type="button" class="pill" data-et-cat="Jar">Jar</button>
+            <button type="button" class="pill" data-et-cat="Painted Pottery">Painted Pottery</button>
+          </div>
+
+          <div class="et-filters">
+            <input id="et-search" type="search" placeholder="Search artifact ID or tokens (e.g. H102, caitao 2dgs 100)..." aria-label="Search evaluation table" />
+            <select id="et-pose" aria-label="Filter by camera pose">
+              <option value="">All Cameras</option>
+              <option value="colmap">COLMAP</option>
+              <option value="vggt">VGGT</option>
+            </select>
+            <select id="et-method" aria-label="Filter by reconstruction backend">
+              <option value="">All Backends</option>
+              <option value="2dgs">2DGS</option>
+              <option value="gsdf">GSDF</option>
+              <option value="instant_angelo">Instant-Angelo</option>
+              <option value="openmvs">OpenMVS</option>
+            </select>
+            <select id="et-frames" aria-label="Filter by frame count">
+              <option value="">All Frames</option>
+              <option value="20">20 Frames</option>
+              <option value="40">40 Frames</option>
+              <option value="60">60 Frames</option>
+              <option value="80">80 Frames</option>
+              <option value="100">100 Frames</option>
+            </select>
+            <select id="et-tag" aria-label="Filter by tag">
+              <option value="">All Tags</option>
+              <option value="normal">Normal (Included in Curves)</option>
+              <option value="outlier">Flagged Outlier</option>
+              <option value="featured3d">Featured 3D Artifact</option>
+              <option value="corrected">Reviewed Revision</option>
+            </select>
+            <select id="et-perpage" aria-label="Rows per page">
+              <option value="25">25 / page</option>
+              <option value="50" selected>50 / page</option>
+              <option value="100">100 / page</option>
+              <option value="5000">Show All</option>
+            </select>
+          </div>
+
+          <div id="et-summary" class="et-summary"></div>
+
+          <div class="table-scroll et-scroll">
+            <table class="data-table sticky-head">
+              <thead><tr id="et-cols"></tr></thead>
+              <tbody id="et-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <span id="et-page-label">Loading table...</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" id="et-prev" class="btn compact">← Previous</button>
+              <button type="button" id="et-next" class="btn compact">Next →</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Section 4: Held-Out Novel View Synthesis (All 54 Cases) -->
@@ -357,6 +434,6 @@
       </footer>
     </main>
 
-    <script type="module" src="./static/paper-page.js?v=paper-v3"></script>
+    <script type="module" src="./static/paper-page.js?v=paper-v4"></script>
   </body>
 </html>

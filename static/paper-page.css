@@ -609,6 +609,65 @@ table.data-table tbody tr:hover { background: rgba(94, 229, 220, 0.06); }
   flex-wrap: wrap;
 }
 
+/* Section 3 Embedded Evaluation Table */
+.eval-table-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.et-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.et-filters input[type="search"] {
+  flex: 1 1 260px;
+  min-width: 200px;
+}
+.et-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.et-med {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(7, 16, 25, 0.85);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.et-med strong { color: var(--text); margin-left: 4px; }
+.et-scroll {
+  max-height: 540px;
+  overflow: auto;
+}
+table.sticky-head thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #09141f;
+  box-shadow: 0 1px 0 var(--border);
+}
+.tag-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-right: 4px;
+  border: 1px solid var(--border);
+  background: rgba(94, 229, 220, 0.1);
+  color: var(--cyan);
+}
+.tag-pill.cat { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.tag-pill.warn { color: var(--rose); background: rgba(255, 107, 122, 0.12); border-color: rgba(255, 107, 122, 0.35); }
+.tag-pill.lime { color: var(--lime); background: rgba(201, 244, 107, 0.12); border-color: rgba(201, 244, 107, 0.32); }
+
 /* Features60 */
 .f60-dual-bar {
   display: flex;
