@@ -90,7 +90,7 @@
           "label": "2DGS",
           "groupId": "grp_4666edbf475f3092f9",
           "reconUrl": "./data/models/corr_a8c1f32a074548f1b581ea3fb361c781.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 71.23783874511719,
@@ -139,7 +139,7 @@
           "label": "GSDF",
           "groupId": "grp_0504fd5bdb90d6de9a",
           "reconUrl": "./data/models/corr_b3b60632575c4b25b28487f464b6a852.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 267.1092529296875,
@@ -188,7 +188,7 @@
           "label": "Instant-Angelo",
           "groupId": "grp_a7cf20c90170628693",
           "reconUrl": "./data/models/corr_32d9fb277b39429b8832e1c1684928ea.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 168.2284393310547,
@@ -237,7 +237,7 @@
           "label": "OpenMVS",
           "groupId": "grp_aca716b06828379e62",
           "reconUrl": "./data/models/corr_859bcc8157a84db4873a0d97297da782.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 99.00697326660156,
@@ -295,8 +295,8 @@
           "method": "2dgs",
           "label": "2DGS",
           "groupId": "grp_81271e49b58c17ffd3",
-          "reconUrl": "./data/models/asset_bda48aae55c5d90b4d.glb",
-          "reconKind": "Raw Reconstruction",
+          "reconUrl": "./data/models/asset_e4d76fdf15bc857747.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 137.11183166503906,
@@ -353,14 +353,14 @@
               "aligned_gt_point_cloud": "Main Experiments/H455-6/colmap/2dgs/frames_20/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "gsdf",
           "label": "GSDF",
           "groupId": "grp_47374f0a304ac79e3d",
-          "reconUrl": "./data/models/asset_3914f124ba91c00ebb.glb",
-          "reconKind": "Raw Reconstruction",
+          "reconUrl": "./data/models/asset_11af85d2a58f74deb4.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 200.10354614257812,
@@ -417,14 +417,14 @@
               "aligned_gt_point_cloud": "Main Experiments/H455-6/colmap/gsdf/frames_20/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "instant_angelo",
           "label": "Instant-Angelo",
           "groupId": "grp_4ce1894c7cc92c978d",
           "reconUrl": "./data/models/corr_baf35a635d4b43abb07e364cc0091867.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 554.7576293945312,
@@ -473,7 +473,7 @@
           "label": "OpenMVS",
           "groupId": "grp_7f36b57ce739a00075",
           "reconUrl": "./data/models/corr_bd64046e82ca473db310b2357b7518d7.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 210.77853393554688,
@@ -532,7 +532,7 @@
           "label": "2DGS",
           "groupId": "grp_99ffb656ff5ee9c1da",
           "reconUrl": "./data/models/corr_2cdf8f4eb7734b6fa983334978b5ab27.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 10.049839973449707,
@@ -581,7 +581,7 @@
           "label": "GSDF",
           "groupId": "grp_349bd95c3f4785e443",
           "reconUrl": "./data/models/asset_5bbfaa1fb9e6765c1e.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 18.886449813842773,
@@ -638,14 +638,14 @@
               "aligned_gt_point_cloud": "Main Experiments/H316-1/colmap/gsdf/frames_60/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "instant_angelo",
           "label": "Instant-Angelo",
           "groupId": "grp_88350ea541f4f34ffb",
           "reconUrl": "./data/models/corr_332cedf6360f4d63abe86c03d60de611.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 49.671142578125,
@@ -694,7 +694,7 @@
           "label": "OpenMVS",
           "groupId": "grp_26e974df89a4b33fd7",
           "reconUrl": "./data/models/corr_db599355b074473080863b61f086532c.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 14.252521514892578,
@@ -752,8 +752,8 @@
           "method": "2dgs",
           "label": "2DGS",
           "groupId": "grp_7bd286d5be0ee5b3b8",
-          "reconUrl": "./data/models/asset_9f22a9ace30cc16053.glb",
-          "reconKind": "Raw Reconstruction",
+          "reconUrl": "./data/models/asset_070c90f433a0bc74d1.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 35.85316848754883,
@@ -810,14 +810,14 @@
               "aligned_gt_point_cloud": "Main Experiments/H54-1/colmap/2dgs/source_31/frames_100/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "gsdf",
           "label": "GSDF",
           "groupId": "grp_4ef1e0470b8f545bf6",
           "reconUrl": "./data/models/asset_54dbab435edcc574dd.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 119.41130828857422,
@@ -874,14 +874,14 @@
               "aligned_gt_point_cloud": "Main Experiments/H54-1/colmap/gsdf/source_31/frames_100/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "instant_angelo",
           "label": "Instant-Angelo",
           "groupId": "grp_9245a9f83b2ef9d629",
           "reconUrl": "./data/models/corr_e509a3d854df4edeb4d2d4bfa43274b9.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 74.19294738769531,
@@ -930,7 +930,7 @@
           "label": "OpenMVS",
           "groupId": "grp_2cfa3c2cc2e02ca203",
           "reconUrl": "./data/models/corr_51a31ec4de9b49388655424e07793d5b.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 49.18732452392578,
@@ -988,8 +988,8 @@
           "method": "2dgs",
           "label": "2DGS",
           "groupId": "grp_ec69669173e87aa7d3",
-          "reconUrl": "./data/models/asset_66caa9e8e5854dc693.glb",
-          "reconKind": "Raw Reconstruction",
+          "reconUrl": "./data/models/asset_041b09cc28e6a5fa0f.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 24.38650894165039,
@@ -1046,14 +1046,14 @@
               "aligned_gt_point_cloud": "Main Experiments/H335-3/colmap/2dgs/frames_100/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "gsdf",
           "label": "GSDF",
           "groupId": "grp_cd9d196c9c1895b057",
           "reconUrl": "./data/models/asset_f65ece43d9bc0682cc.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 63.49827194213867,
@@ -1110,14 +1110,14 @@
               "aligned_gt_point_cloud": "Main Experiments/H335-3/colmap/gsdf/frames_100/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "instant_angelo",
           "label": "Instant-Angelo",
           "groupId": "grp_5a905f56bc26a194ec",
           "reconUrl": "./data/models/corr_72a67563f123426d8392c2c7a26251c7.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 81.12567901611328,
@@ -1164,51 +1164,51 @@
         {
           "method": "openmvs",
           "label": "OpenMVS",
-          "groupId": "grp_2097866d8ecf3b649d",
-          "reconUrl": "./data/models/asset_bb29d1020ce964ba53.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "groupId": "grp_c46ce9500ebc071908",
+          "reconUrl": "./data/models/asset_0caf87d35ace912132.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
-              "CD_L2": 77.66486358642578,
-              "F-Score": 0.6369566234073655,
-              "NC": 0.8044628500938416
+              "CD_L2": 54.656517028808594,
+              "F-Score": 0.7389317343453661,
+              "NC": 0.8467001914978027
             },
             "texture": {
-              "psnr": 8.006272093454998,
-              "lpips": 0.3386686851580938,
-              "ssim": 0.34842474361260733,
-              "mask_overlap_iou": 0.8779584026131405,
-              "mask_intersection_coverage": 0.055739339192708334,
-              "mask_union_coverage": 0.0634857177734375
+              "psnr": 10.562055333455403,
+              "lpips": 0.1631360391775767,
+              "ssim": 0.5061856011549631,
+              "mask_overlap_iou": 0.9624676613577037,
+              "mask_intersection_coverage": 0.05911966959635417,
+              "mask_union_coverage": 0.0614105224609375
             },
             "texture_status": "success",
             "alignment": {
               "candidate_count": 133,
-              "score": -0.473605555136061,
-              "source_overlap": 0.813,
-              "target_overlap": 0.9084375,
+              "score": -0.6097698943777212,
+              "source_overlap": 0.886875,
+              "target_overlap": 0.9408125,
               "alignment_mode": "bounded Sim(3)",
-              "normalized_scale": 1.0237016377623367,
-              "scale": 262.2255268204914,
-              "elapsed_seconds": 35.879637241363525,
+              "normalized_scale": 1.0010413508757157,
+              "scale": 266.1449970128319,
+              "elapsed_seconds": 34.23236584663391,
               "transformation": [
                 [
-                  -67.20244637395272,
-                  98.97132241663442,
-                  -233.3468136845757,
-                  -50.61509208528783
+                  -3.1801000398285586,
+                  -150.06280153928913,
+                  219.78216941525702,
+                  190.31922172987942
                 ],
                 [
-                  -218.8049352122837,
-                  -144.51181180314634,
-                  1.7214797135443447,
-                  195.70908781566558
+                  236.48062265406296,
+                  -102.40926712057784,
+                  -66.50125225838312,
+                  181.68674330060253
                 ],
                 [
-                  -127.94709236394586,
-                  195.14927748971573,
-                  119.61825933835127,
-                  29.029488324343617
+                  122.06539848722092,
+                  194.49076337185267,
+                  134.56054730176493,
+                  40.66060185178577
                 ],
                 [
                   0.0,
@@ -1219,11 +1219,11 @@
               ],
               "icp_with_scaling": true,
               "alignment_point_count": 100000,
-              "aligned_predict_point_cloud": "Main Experiments/H335-3/colmap/openmvs/frames_100/evaluation/aligned_predict_red.ply",
-              "aligned_gt_point_cloud": "Main Experiments/H335-3/colmap/openmvs/frames_100/evaluation/aligned_gt_green.ply"
+              "aligned_predict_point_cloud": "Main Experiments/H335-3/colmap/openmvs/source_44/frames_100/evaluation/aligned_predict_red.ply",
+              "aligned_gt_point_cloud": "Main Experiments/H335-3/colmap/openmvs/source_44/frames_100/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         }
       ]
     },
@@ -1240,7 +1240,7 @@
           "label": "2DGS",
           "groupId": "grp_82e455b303e7d45909",
           "reconUrl": "./data/models/asset_9bf5d15f964c2c2b23.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 12.152874946594238,
@@ -1297,14 +1297,14 @@
               "aligned_gt_point_cloud": "Main Experiments/M49/colmap/2dgs/frames_40/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "gsdf",
           "label": "GSDF",
           "groupId": "grp_870ecae99fe6eaf19c",
           "reconUrl": "./data/models/asset_defb560f70abf07f70.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "geometric": {
               "CD_L2": 12173.462890625,
@@ -1361,14 +1361,14 @@
               "aligned_gt_point_cloud": "Main Experiments/M49/colmap/gsdf/frames_40/evaluation/aligned_gt_green.ply"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "instant_angelo",
           "label": "Instant-Angelo",
           "groupId": "grp_c6217aaaec9c5f60c0",
           "reconUrl": "./data/models/corr_2e0daa78777c4448983454c2a8f81fb6.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 34.32621383666992,
@@ -1433,7 +1433,7 @@
           "label": "OpenMVS",
           "groupId": "grp_65b719121b54fbaa7c",
           "reconUrl": "./data/models/corr_2af5365c89b740979de904f93b8a785f.glb",
-          "reconKind": "ArchMVS (Reviewed)",
+          "reconKind": "Shared Reviewed Correction",
           "metrics": {
             "geometric": {
               "CD_L2": 25.381433486938477,
@@ -1491,8 +1491,8 @@
           "method": "2dgs",
           "label": "2DGS",
           "groupId": "grp_5393addc96286e82fe",
-          "reconUrl": "./data/models/asset_bb51cbf6abbf700c98.glb",
-          "reconKind": "Raw Reconstruction",
+          "reconUrl": "./data/models/asset_2a4ca9a55f44398deb.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "trial": "caitao_01/colmap/2dgs/frames_60",
             "geometric": {
@@ -1598,14 +1598,14 @@
               "evaluated_at": "2026-12-23T15:37:55.556274+00:00"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "gsdf",
           "label": "GSDF",
           "groupId": "grp_e4f9582b6310497262",
-          "reconUrl": "./data/models/asset_0e6184684c5320d3db.glb",
-          "reconKind": "Raw Reconstruction",
+          "reconUrl": "./data/models/asset_c73a97994c2aced747.glb",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "trial": "caitao_01/colmap/gsdf/frames_60",
             "geometric": {
@@ -1711,14 +1711,14 @@
               "evaluated_at": "2026-12-23T15:38:13.698699+00:00"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "instant_angelo",
           "label": "Instant-Angelo",
           "groupId": "grp_831269686587b3e0d2",
           "reconUrl": "./data/models/asset_56f04cc57f0e353880.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "trial": "caitao_01/colmap/instant_angelo/frames_60",
             "geometric": {
@@ -1825,14 +1825,14 @@
               "postprocess_batch": "reseg_20261215"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         },
         {
           "method": "openmvs",
           "label": "OpenMVS",
           "groupId": "grp_e1c39b6cfb8375c54b",
           "reconUrl": "./data/models/asset_0034979b12d2e76fd2.glb",
-          "reconKind": "ArchMVS Post-processed",
+          "reconKind": "Shared Reviewed (ArchMVS)",
           "metrics": {
             "trial": "caitao_01/colmap/openmvs/frames_60",
             "geometric": {
@@ -1938,7 +1938,7 @@
               "evaluated_at": "2026-12-23T15:38:08.987673+00:00"
             }
           },
-          "metricsSource": "Automatic Evaluation"
+          "metricsSource": "Shared Reviewed Evaluation"
         }
       ]
     }
